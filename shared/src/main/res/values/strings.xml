@@ -79,6 +79,8 @@
     <string name="prayer_alerts">Alerts</string>
     <string name="prayer_time_now">It\'s time for %1$s</string>
     <string name="have_you_prayed">Have you prayed %1$s?</string>
+    <string name="prayer_ends">Ends at %1$s</string>
+    <string name="show_end_time">Show when it ends</string>
     <string name="prayer_ends_at">%1$s time ends at %2$s</string>
     <string name="yes_prayed">Yes, I prayed</string>
     <string name="not_yet">Not yet</string>

@@ -1,6 +1,7 @@
 package app.tasbih.counter.mobile
 
 import android.text.format.DateFormat
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -38,6 +40,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -48,6 +53,7 @@ import app.tasbih.counter.shared.PrayerDay
 import app.tasbih.counter.shared.PrayerPeriod
 import app.tasbih.counter.shared.PrayerStore
 import app.tasbih.counter.shared.currentPrayerPeriod
+import app.tasbih.counter.shared.prayerEndTimes
 import app.tasbih.counter.shared.today
 import app.tasbih.counter.shared.voluntaryWindows
 import kotlinx.coroutines.delay
@@ -75,6 +81,8 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
         return
     }
     val day = config.today()
+    // Only Isha's end needs the next day, so this is worked out once a day, not every second.
+    val nextDay = remember(config, day?.date) { day?.let { config.today(it.date.plusDays(1)) } }
     val period = currentPrayerPeriod(config, now, LocalDate.now())
 
     Column(Modifier.fillMaxSize()) {
@@ -118,7 +126,7 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         ) {
-            if (day == null || period == null) {
+            if (day == null || nextDay == null || period == null) {
                 SoftCard(Modifier.fillMaxWidth()) {
                     Text(
                         stringResource(
@@ -130,7 +138,7 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
                 }
             } else {
                 NextPrayerCard(period, day, now)
-                PrayerList(store, prayed, day, period, now)
+                PrayerList(store, prayed, day, nextDay, period, now)
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     SmallTimeCard(SharedR.drawable.ic_sun, SharedR.string.prayer_sunrise, day.sunrise, Modifier.weight(1f))
                     SmallTimeCard(SharedR.drawable.ic_crescent, SharedR.string.prayer_tahajjud, day.tahajjud, Modifier.weight(1f))
@@ -196,11 +204,24 @@ private fun NextPrayerCard(period: PrayerPeriod, day: PrayerDay, now: Date) {
     }
 }
 
+/**
+ * Today's five prayers. Tapping a prayer shows when its time ends, and tapping it again
+ * hides that. Only the check mark marks a prayer as prayed.
+ */
 @Composable
-private fun PrayerList(store: PrayerStore, prayed: Set<String>, day: PrayerDay, period: PrayerPeriod, now: Date) {
+private fun PrayerList(
+    store: PrayerStore,
+    prayed: Set<String>,
+    day: PrayerDay,
+    nextDay: PrayerDay,
+    period: PrayerPeriod,
+    now: Date,
+) {
     val context = LocalContext.current
     val timeFormat = remember { DateFormat.getTimeFormat(context) }
     val today = LocalDate.now()
+    val ends = remember(day, nextDay) { prayerEndTimes(day, nextDay) }
+    var showingEnd by remember { mutableStateOf<Prayer?>(null) }
 
     SoftCard(Modifier.fillMaxWidth()) {
         Prayer.entries.forEach { prayer ->
@@ -210,25 +231,59 @@ private fun PrayerList(store: PrayerStore, prayed: Set<String>, day: PrayerDay, 
             val active = prayer == period.current
             // A prayer can't be marked before its time. An early mark can still be taken back.
             val canToggle = done || !prayer.start(day).after(now)
+            val dim = if (canToggle) 1f else UPCOMING_ALPHA
+            val name = stringResource(prayer.nameResOn(today))
+            val markLabel = stringResource(SharedR.string.mark_prayed)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(14.dp))
                     .background(if (active) colors.sand.copy(alpha = 0.6f) else colors.card)
-                    .clickable(enabled = canToggle) { store.setPrayed(today, prayer, !done) }
-                    .alpha(if (canToggle) 1f else UPCOMING_ALPHA)
-                    .padding(horizontal = 12.dp, vertical = 12.dp),
+                    .clickable(onClickLabel = stringResource(SharedR.string.show_end_time)) {
+                        showingEnd = if (showingEnd == prayer) null else prayer
+                    }
+                    .padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
             ) {
-                PrayedMark(done)
-                Spacer(Modifier.size(14.dp))
+                // A 40dp target around the 24dp mark, so it's easy to hit without touching the name.
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .toggleable(
+                            value = done,
+                            enabled = canToggle,
+                            role = Role.Checkbox,
+                            onValueChange = { store.setPrayed(today, prayer, it) },
+                        )
+                        .semantics { contentDescription = "$markLabel: $name" }
+                        .alpha(dim),
+                ) {
+                    PrayedMark(done)
+                }
+                Spacer(Modifier.size(6.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        name,
+                        fontSize = 18.sp,
+                        fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
+                        modifier = Modifier.alpha(dim),
+                    )
+                    AnimatedVisibility(visible = showingEnd == prayer) {
+                        Text(
+                            stringResource(SharedR.string.prayer_ends, timeFormat.format(ends.getValue(prayer))),
+                            color = colors.muted,
+                            fontSize = 14.sp,
+                        )
+                    }
+                }
                 Text(
-                    stringResource(prayer.nameResOn(today)),
+                    timeFormat.format(prayer.start(day)),
                     fontSize = 18.sp,
-                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
-                    modifier = Modifier.weight(1f),
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.alpha(dim),
                 )
-                Text(timeFormat.format(prayer.start(day)), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
             }
             if (prayer == Prayer.FAJR) ForbiddenRow(day.forbiddenAfterSunrise, now, timeFormat)
         }
