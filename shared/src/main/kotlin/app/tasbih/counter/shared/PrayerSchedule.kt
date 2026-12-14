@@ -1,9 +1,17 @@
 package app.tasbih.counter.shared
 
+import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.ZoneId
 import java.util.Date
 
-/** The five daily prayers and when each one's time starts and ends. */
+/**
+ * The five daily prayers and when each one's time starts and ends.
+ *
+ * [nameRes] is the prayer's everyday name, used where no date applies, such as settings.
+ * Wherever a prayer on a given day is shown, use [nameResOn] or [nameResAt], so that
+ * Dhuhr reads as Jummah on Fridays.
+ */
 enum class Prayer(val nameRes: Int) {
     FAJR(R.string.prayer_fajr),
     DHUHR(R.string.prayer_dhuhr),
@@ -18,6 +26,14 @@ enum class Prayer(val nameRes: Int) {
         MAGHRIB -> day.maghrib
         ISHA -> day.isha
     }
+
+    /** The name to show for this prayer on [day]: Dhuhr on a Friday is Jummah. */
+    fun nameResOn(day: LocalDate): Int =
+        if (this == DHUHR && day.dayOfWeek == DayOfWeek.FRIDAY) R.string.prayer_jummah else nameRes
+
+    /** The name to show for this prayer when its time starts at [start], read as a date in [zone]. */
+    fun nameResAt(start: Date, zone: ZoneId = ZoneId.systemDefault()): Int =
+        nameResOn(start.toInstant().atZone(zone).toLocalDate())
 
     /** Isha is taken to last until the next day's Fajr. */
     fun end(day: PrayerDay, nextDay: PrayerDay): Date = when (this) {

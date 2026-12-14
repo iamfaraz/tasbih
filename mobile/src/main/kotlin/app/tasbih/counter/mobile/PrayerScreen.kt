@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.tasbih.counter.shared.ForbiddenSlot
 import app.tasbih.counter.shared.Prayer
 import app.tasbih.counter.shared.PrayerDay
 import app.tasbih.counter.shared.PrayerPeriod
@@ -105,7 +106,7 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
                     Pill(stringResource(SharedR.string.location)) { showingLocation = true }
                 }
             } else {
-                NextPrayerCard(period, now)
+                NextPrayerCard(period, day, now)
                 PrayerList(store, prayed, day, period, now)
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     SmallTimeCard(SharedR.drawable.ic_sun, SharedR.string.prayer_sunrise, day.sunrise, Modifier.weight(1f))
@@ -121,16 +122,19 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
 }
 
 @Composable
-private fun NextPrayerCard(period: PrayerPeriod, now: Date) {
+private fun NextPrayerCard(period: PrayerPeriod, day: PrayerDay, now: Date) {
+    val context = LocalContext.current
+    val timeFormat = remember { DateFormat.getTimeFormat(context) }
+    val forbidden = day.forbiddenSlotAt(now)
     val text = skyTextColor(period.current)
     val seconds = ((period.nextStart.time - now.time) / 1_000).coerceAtLeast(0)
     val countdown = String.format(Locale.ROOT, "%02d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60)
-    val nextName = stringResource(period.next.nameRes)
+    val nextName = stringResource(period.next.nameResAt(period.nextStart))
 
     Box(Modifier.fillMaxWidth().height(214.dp).clip(CardShape)) {
         SkyScene(period.current, Modifier.fillMaxSize())
         Column(Modifier.padding(20.dp)) {
-            Text(stringResource(period.current.nameRes), fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = text)
+            Text(stringResource(period.current.nameResAt(period.start)), fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = text)
             Spacer(Modifier.height(18.dp))
             Text(stringResource(SharedR.string.next_prayer_in, nextName), color = text)
             Text(
@@ -156,6 +160,14 @@ private fun NextPrayerCard(period: PrayerPeriod, now: Date) {
                         .background(text),
                 )
             }
+            if (forbidden != null) {
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    stringResource(SharedR.string.prayer_forbidden_now, timeFormat.format(forbidden.end)),
+                    color = text,
+                    fontWeight = FontWeight.Medium,
+                )
+            }
         }
     }
 }
@@ -168,6 +180,8 @@ private fun PrayerList(store: PrayerStore, prayed: Set<String>, day: PrayerDay, 
 
     SoftCard(Modifier.fillMaxWidth()) {
         Prayer.entries.forEach { prayer ->
+            // The forbidden times sit where they fall: before Maghrib, and after Fajr below.
+            if (prayer == Prayer.MAGHRIB) ForbiddenRow(day.forbiddenBeforeMaghrib, now, timeFormat)
             val done = prayed.isNotEmpty() && store.hasPrayed(today, prayer)
             val active = prayer == period.current
             // A prayer can't be marked before its time. An early mark can still be taken back.
@@ -185,14 +199,51 @@ private fun PrayerList(store: PrayerStore, prayed: Set<String>, day: PrayerDay, 
                 PrayedMark(done)
                 Spacer(Modifier.size(14.dp))
                 Text(
-                    stringResource(prayer.nameRes),
+                    stringResource(prayer.nameResOn(today)),
                     fontSize = 18.sp,
                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
                     modifier = Modifier.weight(1f),
                 )
                 Text(timeFormat.format(prayer.start(day)), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
             }
+            if (prayer == Prayer.FAJR) ForbiddenRow(day.forbiddenAfterSunrise, now, timeFormat)
         }
+    }
+}
+
+/** A time when prayer is forbidden. It can't be marked, and stands out only while it's running. */
+@Composable
+private fun ForbiddenRow(slot: ForbiddenSlot, now: Date, timeFormat: java.text.DateFormat) {
+    val running = now in slot
+    val tint = if (running) colors.gold else colors.muted
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (running) colors.gold.copy(alpha = 0.18f) else colors.card)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+    ) {
+        Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(8.dp).clip(CircleShape).background(tint))
+        }
+        Spacer(Modifier.size(14.dp))
+        Text(
+            stringResource(SharedR.string.prayer_forbidden),
+            color = if (running) colors.ink else colors.muted,
+            fontSize = 15.sp,
+            fontWeight = if (running) FontWeight.SemiBold else FontWeight.Normal,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            stringResource(
+                SharedR.string.prayer_forbidden_range,
+                timeFormat.format(slot.start),
+                timeFormat.format(slot.end),
+            ),
+            color = if (running) colors.ink else colors.muted,
+            fontSize = 15.sp,
+        )
     }
 }
 

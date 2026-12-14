@@ -30,6 +30,8 @@ Built and tested on a Samsung phone running Android 17, a Galaxy Watch6 Classic 
 - **School of thought:** Hanafi, Shafi'i, Maliki or Hanbali.
 - **Calculation method:** Karachi, Muslim World League, ISNA, Egypt, Umm al-Qura or Dubai.
 - Shows Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha and Tahajjud.
+- Dhuhr is shown as Jummah on Fridays.
+- Marks the times when prayer is forbidden: 20 minutes after sunrise and 20 minutes before Maghrib. The countdown card says when one is running.
 - **Hijri date** that changes at Maghrib, with a ±2 day adjustment for local moon sighting.
 
 | | Hanafi | Shafi'i, Maliki, Hanbali |

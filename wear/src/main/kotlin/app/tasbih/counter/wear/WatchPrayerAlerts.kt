@@ -63,7 +63,8 @@ object WatchPrayerAlerts {
                 setSound(null, null)
             }
         )
-        val name = context.getString(prayer.nameRes)
+        // The alert fires as the prayer's time starts, so today is the prayer's own day.
+        val name = context.getString(prayer.nameResOn(LocalDate.now()))
         manager.notify(
             NOTIFICATION_ID,
             Notification.Builder(context, CHANNEL)
