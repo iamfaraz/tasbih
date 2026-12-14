@@ -26,6 +26,7 @@ import app.tasbih.counter.mobile.Pill
 import app.tasbih.counter.mobile.SoftCard
 import app.tasbih.counter.mobile.colors
 import app.tasbih.counter.shared.R
+import app.tasbih.counter.shared.update.displayVersion
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -43,10 +44,18 @@ fun UpdateCard() {
             UpdateState.Idle -> Unit
             UpdateState.Checking -> Text(stringResource(R.string.update_checking))
             UpdateState.UpToDate -> Text(stringResource(R.string.update_up_to_date))
-            is UpdateState.Available -> Text(
-                stringResource(R.string.update_available, now.release.version),
-                fontWeight = FontWeight.Medium,
-            )
+            is UpdateState.Available -> {
+                Text(
+                    stringResource(R.string.update_available, displayVersion(now.release.version)),
+                    fontWeight = FontWeight.Medium,
+                )
+                if (now.release.notes.isNotEmpty()) {
+                    Spacer(Modifier.height(10.dp))
+                    Text(stringResource(R.string.update_changes_since, displayVersion(current)), color = colors.muted)
+                    Spacer(Modifier.height(8.dp))
+                    ReleaseNotesList(now.release.notes, maxHeight = 320.dp)
+                }
+            }
             is UpdateState.Working -> Text(
                 if (now.percent != null) "${stringResource(now.messageRes)} ${now.percent}%" else stringResource(now.messageRes)
             )
