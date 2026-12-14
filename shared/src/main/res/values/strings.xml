@@ -48,6 +48,12 @@
     <string name="prayer_maghrib">Maghrib</string>
     <string name="prayer_isha">Isha</string>
     <string name="prayer_tahajjud">Tahajjud</string>
+    <string name="prayer_ishraq">Ishraq</string>
+    <string name="prayer_duha">Duha</string>
+    <string name="prayer_awwabin">Awwabin</string>
+    <string name="voluntary_prayers">Voluntary prayers</string>
+    <string name="voluntary_range">%1$s – %2$s</string>
+    <string name="voluntary_setting_note">Shows Ishraq, Duha (Chasht) and Awwabin times on your phone and watch</string>
     <string name="prayer_forbidden">Forbidden time</string>
     <string name="prayer_forbidden_range">%1$s – %2$s</string>
     <string name="prayer_forbidden_now">Prayer is forbidden until %1$s</string>

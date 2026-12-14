@@ -150,6 +150,13 @@ fun SettingsScreen(settings: TasbihSettings, store: PrayerStore, location: Locat
             ) { on -> store.update { it.copy(countdownEnabled = on) } }
 
             SwitchCard(
+                SharedR.drawable.ic_sun,
+                stringResource(SharedR.string.voluntary_prayers),
+                stringResource(SharedR.string.voluntary_setting_note),
+                config.showVoluntary,
+            ) { on -> store.update { it.copy(showVoluntary = on) } }
+
+            SwitchCard(
                 SharedR.drawable.ic_bell,
                 stringResource(SharedR.string.watch_alerts_setting),
                 stringResource(SharedR.string.watch_alerts_note),

@@ -48,6 +48,7 @@ import app.tasbih.counter.shared.PrayerPeriod
 import app.tasbih.counter.shared.PrayerStore
 import app.tasbih.counter.shared.currentPrayerPeriod
 import app.tasbih.counter.shared.today
+import app.tasbih.counter.shared.voluntaryWindows
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.util.Date
@@ -112,6 +113,7 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
                     SmallTimeCard(SharedR.drawable.ic_sun, SharedR.string.prayer_sunrise, day.sunrise, Modifier.weight(1f))
                     SmallTimeCard(SharedR.drawable.ic_crescent, SharedR.string.prayer_tahajjud, day.tahajjud, Modifier.weight(1f))
                 }
+                if (config.showVoluntary) VoluntaryList(day, now)
                 if (location.failed) Text(stringResource(SharedR.string.location_stale), color = colors.muted)
                 Text(stringResource(SharedR.string.prayer_disclaimer), color = colors.muted, fontSize = 13.sp)
             }
@@ -244,6 +246,47 @@ private fun ForbiddenRow(slot: ForbiddenSlot, now: Date, timeFormat: java.text.D
             color = if (running) colors.ink else colors.muted,
             fontSize = 15.sp,
         )
+    }
+}
+
+/** Ishraq, Duha and Awwabin, each with when it starts and ends. The one running stands out. */
+@Composable
+private fun VoluntaryList(day: PrayerDay, now: Date) {
+    val context = LocalContext.current
+    val timeFormat = remember { DateFormat.getTimeFormat(context) }
+    val windows = day.voluntaryWindows()
+    if (windows.isEmpty()) return
+
+    SoftCard(Modifier.fillMaxWidth()) {
+        Text(stringResource(SharedR.string.voluntary_prayers), color = colors.muted)
+        Spacer(Modifier.height(8.dp))
+        windows.forEach { window ->
+            val running = now in window
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(if (running) colors.sand.copy(alpha = 0.6f) else colors.card)
+                    .padding(horizontal = 12.dp, vertical = 12.dp),
+            ) {
+                Text(
+                    stringResource(window.prayer.nameRes),
+                    fontSize = 18.sp,
+                    fontWeight = if (running) FontWeight.SemiBold else FontWeight.Normal,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    stringResource(
+                        SharedR.string.voluntary_range,
+                        timeFormat.format(window.start),
+                        timeFormat.format(window.end),
+                    ),
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+        }
     }
 }
 

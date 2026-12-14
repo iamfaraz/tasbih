@@ -32,6 +32,7 @@ Built and tested on a Samsung phone running Android 17, a Galaxy Watch6 Classic 
 - Shows Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha and Tahajjud.
 - Dhuhr is shown as Jummah on Fridays.
 - Marks the times when prayer is forbidden: 20 minutes after sunrise and 20 minutes before Maghrib. The countdown card says when one is running.
+- **Voluntary prayers** (optional, in Settings): Ishraq, Duha (Chasht) and Awwabin, with when each starts and ends, on the phone and watch.
 - **Hijri date** that changes at Maghrib, with a ±2 day adjustment for local moon sighting.
 
 | | Hanafi | Shafi'i, Maliki, Hanbali |
@@ -41,6 +42,14 @@ Built and tested on a Samsung phone running Android 17, a Galaxy Watch6 Classic 
 
 Tahajjud starts at the last third of the night, measured from Maghrib to Fajr, for every school. Isha is treated as lasting until Fajr.
 
+The voluntary prayers use these times, the same for every school:
+
+| Prayer | Starts | Ends |
+|---|---|---|
+| Ishraq | When the forbidden time after sunrise ends | When Duha starts |
+| Duha (Chasht) | A quarter of the way from sunrise to Maghrib | 10 minutes before Dhuhr, to stay clear of zawal |
+| Awwabin | Maghrib | Isha |
+
 > **Calculated times can differ from your local mosque by a few minutes.** The twilight angles are conventional approximations, so please check them against a local timetable.
 
 ### Alerts
@@ -49,6 +58,10 @@ Tahajjud starts at the last third of the night, measured from Maghrib to Fajr, f
 - **"Have you prayed?" reminders** 10 to 60 minutes before a prayer's time ends.
 - **Prayer time left:** an optional Live Update showing the time left and a route from start to end, with a **Mark as prayed** button. It returns at the next prayer.
 - **Prayer alerts on watch:** the watch works out its own alerts, so they still arrive away from the phone. They only fire while the watch is being worn.
+
+### Phone
+
+- **Open on** the Tasbih or Prayer tab, chosen in Settings. Tapping a prayer alert still opens the prayer times.
 
 ### Watch
 
@@ -135,7 +148,7 @@ Debug builds also include an adb-only hook for exploring the ring's protocol. It
 
 State moves between the phone and watch over the Wearable Data Layer, which queues it until they reconnect.
 
-Each device keeps its own tally, and the total is their sum. A reset records what has been counted instead of erasing it, so merging is a per-device maximum and counts from both sides survive being offline. See `TasbihState`. Settings use the newest change. Prayer settings come from the phone.
+Each device keeps its own tally, and the total is their sum. A reset records what has been counted instead of erasing it, so merging is a per-device maximum and counts from both sides survive being offline. See `TasbihState`. Settings use the newest change. Prayer settings come from the phone, including whether voluntary prayers are shown. The tab the phone opens on stays on the phone, since the watch has no tabs.
 
 The ring isn't merged like this. It's the source of truth, so `syncToRing` works out the counters directly from its number.
 

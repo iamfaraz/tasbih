@@ -102,6 +102,7 @@ class WearSync(
         putString(METHOD_KEY, config.method.name)
         putString(SCHOOL_KEY, config.school.name)
         putBoolean(WATCH_ALERTS_KEY, config.watchAlerts)
+        putBoolean(SHOW_VOLUNTARY_KEY, config.showVoluntary)
         putString(ALERT_PRAYERS_KEY, config.alerts.filterValues { it.notify }.keys.joinToString(",") { it.name })
     }
 
@@ -142,6 +143,7 @@ class WearSync(
         private const val METHOD_KEY = "method"
         private const val SCHOOL_KEY = "school"
         private const val WATCH_ALERTS_KEY = "watch_alerts"
+        private const val SHOW_VOLUNTARY_KEY = "show_voluntary"
         private const val ALERT_PRAYERS_KEY = "alert_prayers"
 
         const val STATE_PATH = "/tasbih/state"
@@ -197,6 +199,7 @@ class WearSync(
                 method = dataMap.getString(METHOD_KEY).toEnumOr(PrayerMethod.KARACHI),
                 school = dataMap.getString(SCHOOL_KEY).toEnumOr(School.HANAFI),
                 watchAlerts = dataMap.getBoolean(WATCH_ALERTS_KEY),
+                showVoluntary = dataMap.getBoolean(SHOW_VOLUNTARY_KEY),
                 alerts = alertsFrom(dataMap.getString(ALERT_PRAYERS_KEY)),
             )
         }
