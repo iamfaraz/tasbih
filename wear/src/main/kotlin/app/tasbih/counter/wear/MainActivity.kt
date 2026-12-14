@@ -46,6 +46,7 @@ import androidx.wear.compose.material3.AlertDialog
 import androidx.wear.compose.material3.AlertDialogDefaults
 import androidx.wear.compose.material3.CompactButton
 import androidx.wear.compose.material3.Icon
+import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import app.tasbih.counter.shared.ROUND_SIZE
 import app.tasbih.counter.shared.TasbihApplication
@@ -162,9 +163,9 @@ private fun CounterScreen(repository: TasbihRepository, settings: TasbihSettings
         BeadRing(
             filled = state.beadsFilled(roundSize),
             total = roundSize.toInt(),
-            emptyColor = BeadEmpty,
-            filledColor = Teal,
-            currentColor = Gold,
+            emptyColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            filledColor = MaterialTheme.colorScheme.primaryContainer,
+            currentColor = MaterialTheme.colorScheme.tertiary,
             modifier = Modifier.fillMaxSize().padding(3.dp),
         )
         CompactButton(
@@ -179,7 +180,7 @@ private fun CounterScreen(repository: TasbihRepository, settings: TasbihSettings
                 dhikrName(selected, values),
                 fontFamily = ArabicFamily,
                 fontSize = 19.sp,
-                color = Sand,
+                color = MaterialTheme.colorScheme.primary,
                 maxLines = 1,
                 modifier = Modifier
                     .clickable { settings.update { it.nextChoice() } }

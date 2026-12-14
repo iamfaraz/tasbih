@@ -20,6 +20,7 @@ import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ListHeader
+import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.RadioButton
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.SwitchButton
@@ -50,7 +51,7 @@ class SettingsActivity : ComponentActivity() {
                                         horizontalAlignment = Alignment.CenterHorizontally,
                                         modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
                                     ) {
-                                        Text(stringResource(SharedR.string.ring), color = Sand)
+                                        Text(stringResource(SharedR.string.ring), color = MaterialTheme.colorScheme.primary)
                                         Text(ringSummaryText(ring), textAlign = TextAlign.Center)
                                     }
                                 }

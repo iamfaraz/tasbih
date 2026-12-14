@@ -108,6 +108,10 @@
     <string name="prayers">Prayers</string>
     <string name="app_section">App</string>
     <string name="open_on">Open on</string>
+    <string name="colours">Colours</string>
+    <string name="colours_material_you">Material You</string>
+    <string name="colours_app">Tasbih colours</string>
+    <string name="colours_note">Material You takes its colours from your wallpaper. Your watch follows this choice when it offers wallpaper colours too.</string>
     <string name="after_prayer_note">Subhan Allah 33, Alhamdulillah 33, Allahu Akbar 34</string>
     <string name="keep_screen_on_note">Stops the screen sleeping while you count</string>
     <string name="hijri_adjustment">Adjust the date</string>
