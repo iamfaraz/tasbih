@@ -1,5 +1,6 @@
 package app.tasbih.counter.mobile
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,27 +52,51 @@ enum class Tab(val labelRes: Int, val iconRes: Int) {
 }
 
 class MainActivity : ComponentActivity() {
+    private val requests = OpenRequests()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val app = application as TasbihApplication
         val startTab = chooseStartTab(intent.getStringExtra(EXTRA_TAB), StartTabStore.get(this).tab.value)
+        // After a rotation the screens already show what was asked for, so it isn't asked again.
+        if (savedInstanceState == null) requests.take(intent, includeTab = false)
         setContent {
             val settings by app.settings.values.collectAsStateWithLifecycle()
             TasbihTheme(settings.colorStyle) {
-                TasbihApp(app, startTab)
+                CompositionLocalProvider(LocalOpenRequests provides requests) {
+                    TasbihApp(app, startTab)
+                }
             }
         }
     }
 
+    /** A widget tap while the app is open, such as a prayer's name or the Hijri date. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        requests.take(intent, includeTab = true)
+    }
+
     companion object {
         const val EXTRA_TAB = "tab"
+
+        /** A [Prayer] name: the Prayer tab opens with that prayer's end time showing. */
+        const val EXTRA_SHOW_END = "show_end"
+
+        /** An epoch day: the prayer calendar opens on that day, in the day view. */
+        const val EXTRA_CALENDAR_DAY = "calendar_day"
     }
 }
 
 @Composable
 private fun TasbihApp(app: TasbihApplication, startTab: Tab) {
     var tab by rememberSaveable { mutableStateOf(startTab) }
+    val requests = LocalOpenRequests.current
+    LaunchedEffect(requests.tab) {
+        requests.tab?.let { tab = it }
+        requests.tab = null
+    }
     val store = app.prayerStore
     val location = rememberLocationUpdater(store)
     val config by store.config.collectAsStateWithLifecycle()

@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -122,6 +123,15 @@ fun PrayerCalendarScreen(config: PrayerConfig, onClose: () -> Unit) {
     var picking by remember { mutableStateOf(false) }
     val selected = LocalDate.ofEpochDay(epochDay)
     val select: (LocalDate) -> Unit = { epochDay = it.inCalendar().toEpochDay() }
+    val requests = LocalOpenRequests.current
+    // A widget's Hijri date or calendar day opens that day.
+    LaunchedEffect(requests.calendarDay) {
+        requests.calendarDay?.let {
+            select(it)
+            view = CalendarView.DAY
+        }
+        requests.calendarDay = null
+    }
     val adjustment = config.effectiveHijriAdjustment
     val header: @Composable (title: String, subtitle: String?, previous: LocalDate, next: LocalDate) -> Unit =
         { title, subtitle, previous, next ->

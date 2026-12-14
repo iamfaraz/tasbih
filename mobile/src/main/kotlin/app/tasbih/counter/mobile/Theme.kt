@@ -118,6 +118,23 @@ private fun appScheme(palette: TasbihColors, dark: Boolean) =
     )
 
 /**
+ * The app's own palette as a Material scheme for the home screen widgets, which also use
+ * the container colours: sand behind the counter ring, and card for chips and pills.
+ */
+fun widgetAppScheme(dark: Boolean): ColorScheme {
+    val palette = if (dark) Dark else Light
+    return appScheme(palette, dark).copy(
+        primaryContainer = palette.sand,
+        onPrimaryContainer = palette.ink,
+        secondaryContainer = palette.card,
+        onSecondaryContainer = palette.ink,
+        tertiary = palette.gold,
+        surfaceVariant = palette.card,
+        outlineVariant = palette.line,
+    )
+}
+
+/**
  * Draws the app in Material You colours when [style] asks for them and the phone has them,
  * and in the app's own colours otherwise. The sky behind the prayer countdown keeps its own
  * colours either way, because they show the time of day.

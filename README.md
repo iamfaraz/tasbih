@@ -22,7 +22,7 @@ Built and tested on a Samsung phone running Android 17, a Galaxy Watch6 Classic 
 |---|---|
 | Zikr ring | Each press. The ring's number takes priority over everything else |
 | Watch | Tap the screen, or turn the bezel or crown clockwise. Turning back does nothing |
-| Phone | Shows the count, and doesn't add to it |
+| Phone | The app shows the count. The tap-to-count widget adds one with each tap |
 
 ### Prayer times
 
@@ -66,6 +66,11 @@ The voluntary prayers use these times, the same for every school:
 ### Phone
 
 - **Open on** the Tasbih or Prayer tab, chosen in Settings. Tapping a prayer alert still opens the prayer times.
+- **Home screen widgets**, in Material You or the app's own colours, as chosen in Settings:
+  - **Tap to count** (2×2): tap the ring to add one, with a bead tick. Tap the dhikr's name to open the counter.
+  - **Today's prayers** (4×2): tap a circle to mark that prayer as prayed, or a name to see when its time ends.
+  - **Countdown and Hijri date** (2×2): time left until the next prayer, and today's Hijri date in English and Arabic. Tap the date to open the calendar.
+  - **Next prayer** (2×1): the next prayer, its time and how long until it starts.
 
 ### Watch
 
