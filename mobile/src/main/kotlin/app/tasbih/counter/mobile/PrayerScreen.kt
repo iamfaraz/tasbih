@@ -294,13 +294,13 @@ private fun PrayerList(
 @Composable
 private fun ForbiddenRow(slot: ForbiddenSlot, now: Date, timeFormat: java.text.DateFormat) {
     val running = now in slot
-    val tint = if (running) colors.gold else colors.muted
+    val tint = if (running) colors.warning else colors.muted
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(if (running) colors.gold.copy(alpha = 0.18f) else colors.card)
+            .background(if (running) colors.warning.copy(alpha = 0.18f) else colors.card)
             .padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
         Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {

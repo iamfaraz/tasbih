@@ -20,6 +20,7 @@ data class Settings(
     val keepScreenOn: Boolean = false,
     val selected: Tasbih = Tasbih.SUBHAN_ALLAH,
     val customNames: Map<Tasbih, String> = emptyMap(),
+    val colorStyle: ColorStyle = ColorStyle.MATERIAL_YOU,
     val updatedAt: Long = 0,
 ) {
     /** Chooses the 33/33/34 sequence. The ring's number then decides where in it you are. */
@@ -88,6 +89,7 @@ class TasbihSettings(context: Context) {
                 keepScreenOn = prefs.getBoolean(KEY_SCREEN_ON, keepScreenOn),
                 selected = Tasbih.fromId(prefs.getString(KEY_SELECTED, null)) ?: selected,
                 customNames = decodeCustomNames(prefs.getString(KEY_CUSTOM_NAMES, null)),
+                colorStyle = ColorStyle.parse(prefs.getString(KEY_COLOR_STYLE, null)),
                 updatedAt = prefs.getLong(KEY_UPDATED_AT, updatedAt),
             )
         }
@@ -114,6 +116,7 @@ class TasbihSettings(context: Context) {
             .putBoolean(KEY_SCREEN_ON, next.keepScreenOn)
             .putString(KEY_SELECTED, next.selected.id)
             .putString(KEY_CUSTOM_NAMES, encodeCustomNames(next.customNames))
+            .putString(KEY_COLOR_STYLE, next.colorStyle.name)
             .putLong(KEY_UPDATED_AT, next.updatedAt)
             .apply()
         _values.value = next
@@ -125,6 +128,7 @@ class TasbihSettings(context: Context) {
         const val KEY_SCREEN_ON = "keep_screen_on"
         const val KEY_SELECTED = "selected"
         const val KEY_CUSTOM_NAMES = "custom_names"
+        const val KEY_COLOR_STYLE = "color_style"
         const val KEY_UPDATED_AT = "updated_at"
     }
 }

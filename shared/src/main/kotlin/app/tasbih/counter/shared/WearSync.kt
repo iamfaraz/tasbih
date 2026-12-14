@@ -93,6 +93,7 @@ class WearSync(
         putBoolean(SCREEN_ON_KEY, values.keepScreenOn)
         putString(SELECTED_KEY, values.selected.id)
         putString(CUSTOM_NAMES_KEY, encodeCustomNames(values.customNames))
+        putString(COLOR_STYLE_KEY, values.colorStyle.name)
         putLong(UPDATED_AT_KEY, values.updatedAt)
     }
 
@@ -133,6 +134,7 @@ class WearSync(
         private const val SCREEN_ON_KEY = "keep_screen_on"
         private const val SELECTED_KEY = "selected"
         private const val CUSTOM_NAMES_KEY = "custom_names"
+        private const val COLOR_STYLE_KEY = "color_style"
         private const val UPDATED_AT_KEY = "updated_at"
         private const val RING_PAIRED_KEY = "paired"
         private const val RING_CONNECTED_KEY = "connected"
@@ -177,6 +179,7 @@ class WearSync(
                 keepScreenOn = dataMap.getBoolean(SCREEN_ON_KEY, defaults.keepScreenOn),
                 selected = Tasbih.fromId(dataMap.getString(SELECTED_KEY)) ?: defaults.selected,
                 customNames = decodeCustomNames(dataMap.getString(CUSTOM_NAMES_KEY)),
+                colorStyle = ColorStyle.parse(dataMap.getString(COLOR_STYLE_KEY)),
                 updatedAt = dataMap.getLong(UPDATED_AT_KEY),
             )
         }

@@ -56,7 +56,8 @@ class MainActivity : ComponentActivity() {
         val app = application as TasbihApplication
         val startTab = chooseStartTab(intent.getStringExtra(EXTRA_TAB), StartTabStore.get(this).tab.value)
         setContent {
-            TasbihTheme {
+            val settings by app.settings.values.collectAsStateWithLifecycle()
+            TasbihTheme(settings.colorStyle) {
                 TasbihApp(app, startTab)
             }
         }

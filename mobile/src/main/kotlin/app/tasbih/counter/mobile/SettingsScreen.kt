@@ -46,6 +46,7 @@ import app.tasbih.counter.mobile.ring.RingDialog
 import app.tasbih.counter.mobile.update.UpdateCard
 import app.tasbih.counter.mobile.ring.RingStore
 import app.tasbih.counter.mobile.ring.ringStatusText
+import app.tasbih.counter.shared.ColorStyle
 import app.tasbih.counter.shared.Prayer
 import app.tasbih.counter.shared.PrayerAlert
 import app.tasbih.counter.shared.PrayerMethod
@@ -212,6 +213,26 @@ fun SettingsScreen(settings: TasbihSettings, store: PrayerStore, location: Locat
                     }
                 }
             }
+            if (dynamicColorAvailable) {
+                SettingCard(
+                    SharedR.drawable.ic_palette,
+                    stringResource(SharedR.string.colours),
+                    stringResource(values.colorStyle.labelRes),
+                ) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        ColorStyle.entries.forEach { style ->
+                            Pill(stringResource(style.labelRes), style == values.colorStyle) {
+                                settings.update { it.copy(colorStyle = style) }
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Text(stringResource(SharedR.string.colours_note), color = colors.muted, fontSize = 14.sp)
+                }
+            }
 
             UpdateCard()
         }
@@ -344,3 +365,9 @@ private fun SwitchCard(iconRes: Int, title: String, subtitle: String, checked: B
         }
     }
 }
+
+private val ColorStyle.labelRes: Int
+    get() = when (this) {
+        ColorStyle.MATERIAL_YOU -> SharedR.string.colours_material_you
+        ColorStyle.APP -> SharedR.string.colours_app
+    }
