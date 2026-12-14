@@ -199,4 +199,33 @@
     <string name="reset_question">Reset count?</string>
     <string name="cancel">Cancel</string>
     <string name="count_description">Count %1$d. Tap to add one.</string>
+
+    <string name="calendar">Calendar</string>
+    <string name="calendar_day">Day</string>
+    <string name="calendar_month">Month</string>
+    <string name="calendar_year">Year</string>
+    <string name="calendar_close">Close calendar</string>
+    <string name="calendar_today">Today</string>
+    <string name="calendar_pick_date">Pick a date</string>
+    <string name="calendar_previous">Previous</string>
+    <string name="calendar_next">Next</string>
+    <string name="calendar_hijri_then">%1$s, then %2$s from Maghrib</string>
+    <string name="calendar_hijri_note">Islamic dates are the expected dates for your region and adjustment. Moon sighting can move them by a day.</string>
+    <string name="calendar_date">Date</string>
+    <string name="calendar_friday_note">On Fridays, shown in colour, Dhuhr is Jummah.</string>
+    <string name="calendar_range">%1$s – %2$s</string>
+    <string name="calendar_group_within">Group days within</string>
+    <string name="calendar_minutes">%1$d min</string>
+    <string name="calendar_year_hint">Each line is one day: gold from sunrise to Maghrib, paler from Fajr and until Isha. The shading marks stretches of days with similar times. Tap one to jump to it.</string>
+    <string name="calendar_open_month">Open month</string>
+    <string name="calendar_no_location">Set your location to see prayer times for other dates.</string>
+    <string name="calendar_loading">Working out the times…</string>
+    <plurals name="calendar_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="calendar_stretches">
+        <item quantity="one">%1$d stretch where every time stays within %2$d minutes</item>
+        <item quantity="other">%1$d stretches where every time stays within %2$d minutes</item>
+    </plurals>
 </resources>

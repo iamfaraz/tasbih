@@ -34,6 +34,10 @@ Built and tested on a Samsung phone running Android 17, a Galaxy Watch6 Classic 
 - Marks the times when prayer is forbidden: 20 minutes after sunrise and 20 minutes before Maghrib. The countdown card says when one is running.
 - **Voluntary prayers** (optional, in Settings): Ishraq, Duha (Chasht) and Awwabin, with when each starts and ends, on the phone and watch.
 - **Hijri date** that changes at Maghrib, with a ±2 day adjustment for local moon sighting.
+- **Calendar** (phone, from the calendar button on the Prayer tab), from 1900 to 2150, with the expected Hijri date on every day:
+  - **Day:** any date's times with when each prayer ends, picked from a date picker or stepped through day by day.
+  - **Month:** a table of every day's times, with Hijri day numbers, a line where each Hijri month starts, and Fridays marked.
+  - **Year:** the year split into stretches of consecutive days where every time stays within 2, 5 or 10 minutes, so a year reads as a few dozen cards rather than 365 rows. A ribbon above shows each day's daylight and twilight, with the stretches shaded; tap one to jump to it.
 
 | | Hanafi | Shafi'i, Maliki, Hanbali |
 |---|---|---|

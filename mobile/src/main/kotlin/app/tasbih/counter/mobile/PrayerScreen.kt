@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,6 +75,11 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
         }
     }
     var showingLocation by remember { mutableStateOf(false) }
+    var showingCalendar by rememberSaveable { mutableStateOf(false) }
+    if (showingCalendar) {
+        PrayerCalendarScreen(config, onClose = { showingCalendar = false })
+        return
+    }
     val day = config.today()
     // Only Isha's end needs the next day, so this is worked out once a day, not every second.
     val nextDay = remember(config, day?.date) { day?.let { config.today(it.date.plusDays(1)) } }
@@ -81,6 +87,22 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
 
     Column(Modifier.fillMaxSize()) {
         TopBar(stringResource(SharedR.string.prayer_times)) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(colors.card)
+                    .clickable { showingCalendar = true },
+            ) {
+                Icon(
+                    painterResource(SharedR.drawable.ic_calendar),
+                    contentDescription = stringResource(SharedR.string.calendar),
+                    tint = colors.ink,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            Spacer(Modifier.size(8.dp))
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
