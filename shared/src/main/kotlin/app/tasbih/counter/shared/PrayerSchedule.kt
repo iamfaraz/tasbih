@@ -35,7 +35,12 @@ enum class Prayer(val nameRes: Int) {
     fun nameResAt(start: Date, zone: ZoneId = ZoneId.systemDefault()): Int =
         nameResOn(start.toInstant().atZone(zone).toLocalDate())
 
-    /** Isha is taken to last until the next day's Fajr. */
+    /**
+     * When this prayer's time ends on [day]: Fajr at sunrise, Dhuhr (and Jummah) when Asr
+     * starts, Asr at Maghrib, Maghrib when Isha starts, and Isha at the next day's Fajr,
+     * taken from [nextDay]. Asr's last minutes fall in the forbidden time before Maghrib,
+     * which is shown on its own.
+     */
     fun end(day: PrayerDay, nextDay: PrayerDay): Date = when (this) {
         FAJR -> day.sunrise
         DHUHR -> day.asr
@@ -44,6 +49,10 @@ enum class Prayer(val nameRes: Int) {
         ISHA -> nextDay.fajr
     }
 }
+
+/** When each of [day]'s five prayers ends, by [Prayer.end]. [nextDay] gives the Fajr that ends Isha. */
+fun prayerEndTimes(day: PrayerDay, nextDay: PrayerDay): Map<Prayer, Date> =
+    Prayer.entries.associateWith { it.end(day, nextDay) }
 
 /** Value of [PrayerAlert.reminderMinutes] that turns the reminder off. */
 const val REMINDER_OFF = 0
