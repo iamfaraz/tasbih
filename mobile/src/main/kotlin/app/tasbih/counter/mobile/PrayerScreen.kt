@@ -25,6 +25,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -76,6 +77,15 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
     }
     var showingLocation by remember { mutableStateOf(false) }
     var showingCalendar by rememberSaveable { mutableStateOf(false) }
+    val requests = LocalOpenRequests.current
+    // A widget can ask for the calendar or for a prayer's end time, which is on this page.
+    LaunchedEffect(requests.calendarDay, requests.showEnd) {
+        if (requests.calendarDay != null) {
+            showingCalendar = true
+        } else if (requests.showEnd != null) {
+            showingCalendar = false
+        }
+    }
     if (showingCalendar) {
         PrayerCalendarScreen(config, onClose = { showingCalendar = false })
         return
@@ -222,6 +232,11 @@ private fun PrayerList(
     val today = LocalDate.now()
     val ends = remember(day, nextDay) { prayerEndTimes(day, nextDay) }
     var showingEnd by remember { mutableStateOf<Prayer?>(null) }
+    val requests = LocalOpenRequests.current
+    LaunchedEffect(requests.showEnd) {
+        requests.showEnd?.let { showingEnd = it }
+        requests.showEnd = null
+    }
 
     SoftCard(Modifier.fillMaxWidth()) {
         Prayer.entries.forEach { prayer ->

@@ -17,6 +17,11 @@ private val MONTHS = listOf(
     "Rajab", "Shaban", "Ramadan", "Shawwal", "Dhu al-Qadah", "Dhu al-Hijjah",
 )
 
+private val ARABIC_MONTHS = listOf(
+    "محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة",
+    "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة",
+)
+
 /** These countries follow local moon sighting, which usually runs a day behind Umm al-Qura. */
 private val ONE_DAY_BEHIND = setOf("PK", "IN", "BD", "LK", "NP")
 
@@ -29,7 +34,21 @@ data class HijriDay(val day: Int, val month: Int, val year: Int) {
         get() = MONTHS[month - 1]
 
     override fun toString() = "$day $monthName $year"
+
+    /** The date in Arabic, with Arabic-Indic digits, such as "٤ رجب ١٤٤٨ هـ". */
+    val arabic: String
+        get() = "${arabicDigits(day)} ${ARABIC_MONTHS[month - 1]} ${arabicDigits(year)} هـ"
 }
+
+/** [number] written in Arabic-Indic digits. */
+fun arabicDigits(number: Int): String = number.toString().map { if (it in '0'..'9') '٠' + (it - '0') else it }.joinToString("")
+
+/**
+ * The Hijri date at [now] on [today]. The Islamic day starts at [maghrib], so after it the
+ * date has moved on. With no Maghrib, before a location is known, it's the daytime date.
+ */
+fun hijriDayAt(today: LocalDate, now: Date, maghrib: Date?, adjustment: Int): HijriDay? =
+    hijriDayOf(today, adjustment + if (maghrib != null && now.after(maghrib)) 1 else 0)
 
 /**
  * The expected Hijri date during the daytime of [date], from the Umm al-Qura calendar moved

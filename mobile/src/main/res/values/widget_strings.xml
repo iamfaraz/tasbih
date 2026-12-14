@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_counter_name">Tap to count</string>
+    <string name="widget_counter_description">Counts the current dhikr with a tap on the ring</string>
+    <string name="widget_today_name">Today\'s prayers</string>
+    <string name="widget_today_description">All five prayers, with a circle to mark each one as prayed</string>
+    <string name="widget_countdown_name">Countdown and Hijri date</string>
+    <string name="widget_countdown_description">Time left until the next prayer, with today\'s Hijri date</string>
+    <string name="widget_next_name">Next prayer</string>
+    <string name="widget_next_description">The next prayer, its time and how long until it starts</string>
+    <string name="widget_count_one">Add one</string>
+    <string name="widget_next_prayer">Next · %1$s</string>
+    <string name="widget_until">until %1$s</string>
+    <string name="widget_in">in %1$s</string>
+    <string name="widget_no_location">Open Tasbih to set your location for prayer times</string>
+</resources>
