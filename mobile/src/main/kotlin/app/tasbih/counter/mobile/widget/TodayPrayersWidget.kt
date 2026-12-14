@@ -53,6 +53,7 @@ import app.tasbih.counter.shared.localDate
 import app.tasbih.counter.shared.prayerSlots
 import app.tasbih.counter.shared.today
 import app.tasbih.counter.shared.toEnumOr
+import app.tasbih.counter.shared.ui.HijriDay
 import app.tasbih.counter.shared.ui.effectiveHijriAdjustment
 import app.tasbih.counter.shared.ui.hijriDayAt
 import java.text.SimpleDateFormat
@@ -103,35 +104,43 @@ private fun TodayPrayersContent(app: TasbihApplication) {
     val hijri = hijriDayAt(date, now, day.maghrib, config.effectiveHijriAdjustment)
 
     Column(modifier = card.padding(horizontal = 12.dp, vertical = 10.dp)) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = GlanceModifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp)
-                .clickable(actionStartActivity(WidgetLinks.tab(context, Tab.PRAYER))),
-        ) {
-            Text(
-                date.dayOfWeek.getDisplayName(DayStyle.FULL, Locale.getDefault()),
-                style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Bold),
-                maxLines = 1,
-            )
-            if (hijri != null) {
-                Spacer(GlanceModifier.width(8.dp))
-                Text(
-                    hijri.toString(),
-                    style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 13.sp),
-                    maxLines = 1,
-                    modifier = GlanceModifier.defaultWeight(),
-                )
-            } else {
-                Spacer(GlanceModifier.defaultWeight())
-            }
-            PlacePill(config.placeName ?: context.getString(SharedR.string.location_current))
-        }
+        DayHeader(date, hijri, config.placeName ?: context.getString(SharedR.string.location_current))
         Spacer(GlanceModifier.size(8.dp))
         Row(modifier = GlanceModifier.fillMaxWidth().defaultWeight(), verticalAlignment = Alignment.CenterVertically) {
             slots.forEach { slot -> PrayerColumn(slot, date, GlanceModifier.defaultWeight()) }
         }
+    }
+}
+
+
+/** The day, its Hijri date and the place, along the top of the prayer widgets. It opens the Prayer tab. */
+@Composable
+internal fun DayHeader(date: LocalDate, hijri: HijriDay?, place: String) {
+    val context = LocalContext.current
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = GlanceModifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp)
+            .clickable(actionStartActivity(WidgetLinks.tab(context, Tab.PRAYER))),
+    ) {
+        Text(
+            date.dayOfWeek.getDisplayName(DayStyle.FULL, Locale.getDefault()),
+            style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Bold),
+            maxLines = 1,
+        )
+        if (hijri != null) {
+            Spacer(GlanceModifier.width(8.dp))
+            Text(
+                hijri.toString(),
+                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 13.sp),
+                maxLines = 1,
+                modifier = GlanceModifier.defaultWeight(),
+            )
+        } else {
+            Spacer(GlanceModifier.defaultWeight())
+        }
+        PlacePill(place)
     }
 }
 
@@ -200,7 +209,7 @@ fun shortTime(context: Context, time: Date): String =
 
 /** The check circle. Filled once prayed; faint, and not tappable, before the prayer's time. */
 @Composable
-private fun PrayedCircle(slot: PrayerSlot, date: LocalDate, name: String) {
+internal fun PrayedCircle(slot: PrayerSlot, date: LocalDate, name: String) {
     val context = LocalContext.current
     val mark = if (slot.canMark) {
         GlanceModifier

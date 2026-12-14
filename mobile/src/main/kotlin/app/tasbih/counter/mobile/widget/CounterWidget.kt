@@ -144,7 +144,7 @@ class CountAction : ActionCallback {
  * The short tick of a bead. Like the milestone, it uses the alarm usage, because a widget
  * tap reaches the app in the background, where other vibrations are dropped.
  */
-private fun Context.beadTick() {
+internal fun Context.beadTick() {
     val effect = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
         VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK)
     } else {

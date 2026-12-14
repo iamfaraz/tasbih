@@ -51,7 +51,7 @@ import java.util.Date
 import app.tasbih.counter.shared.R as SharedR
 
 /** The sun for the daytime prayers and the crescent for Maghrib and Isha. */
-private fun Prayer.icon(): Int =
+internal fun Prayer.icon(): Int =
     if (this == Prayer.MAGHRIB || this == Prayer.ISHA) SharedR.drawable.ic_crescent else SharedR.drawable.ic_sun
 
 /** The next prayer, or null until a location is known. It reads [WidgetClock] so it moves on by itself. */
@@ -189,7 +189,7 @@ class NextPrayerWidget : GlanceAppWidget() {
 }
 
 @Composable
-private fun NextPrayerContent(app: TasbihApplication) {
+internal fun NextPrayerContent(app: TasbihApplication) {
     val context = LocalContext.current
     val chip = GlanceModifier
         .fillMaxSize()

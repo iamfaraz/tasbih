@@ -22,7 +22,7 @@ Built and tested on a Samsung phone running Android 17, a Galaxy Watch6 Classic 
 |---|---|
 | Zikr ring | Each press. The ring's number takes priority over everything else |
 | Watch | Tap the screen, or turn the bezel or crown clockwise. Turning back does nothing |
-| Phone | The app shows the count. The tap-to-count widget adds one with each tap |
+| Phone | The app shows the count. The tap-to-count, counter strip and sequence widgets add one with each tap |
 
 ### Prayer times
 
@@ -71,6 +71,13 @@ The voluntary prayers use these times, the same for every school:
   - **Today's prayers** (4×2): tap a circle to mark that prayer as prayed, or a name to see when its time ends.
   - **Countdown and Hijri date** (2×2): time left until the next prayer, and today's Hijri date in English and Arabic. Tap the date to open the calendar.
   - **Next prayer** (2×1): the next prayer, its time and how long until it starts.
+  - **Counter strip** (4×1): the dhikr, its round and progress. Tap + to add one; tap reset twice to clear the count.
+  - **Tasbih Fatimah sequence** (4×2): progress through the 33, 33, 34 sequence and today's total. Tap +1 to count, or a phrase to move to it.
+  - **Whole day at a glance** (4×4): everything the Prayer tab shows for today, with circles to mark prayers.
+  - **Forbidden-time alert** (4×1): counts down the forbidden time after sunrise and before Maghrib, and shows the next prayer the rest of the day.
+  - **Month at a glance** (4×4): the month with its Hijri months and a dot for each prayer marked. Tap a day to open it in the calendar.
+  - **Week streak** (4×1): the last seven days, each ring filling as that day's prayers are marked.
+  - **Hijri date** (2×1): today's Hijri date, which moves on at Maghrib.
 
 ### Watch
 

@@ -31,9 +31,27 @@ import java.util.Date
  */
 object WidgetRefresh {
     private val all: List<GlanceAppWidget>
-        get() = listOf(CounterWidget(), TodayPrayersWidget(), CountdownWidget(), NextPrayerWidget())
+        get() = listOf(
+            CounterWidget(),
+            CounterStripWidget(),
+            SequenceWidget(),
+            TodayPrayersWidget(),
+            WholeDayWidget(),
+            CountdownWidget(),
+            NextPrayerWidget(),
+            ForbiddenTimeWidget(),
+            MonthWidget(),
+            WeekStreakWidget(),
+            HijriDateWidget(),
+        )
 
-    private val countdowns = listOf(CountdownWidget::class.java, NextPrayerWidget::class.java)
+    /** Widgets that show minutes counting down, so need redrawing every minute. */
+    private val countdowns = listOf(
+        CountdownWidget::class.java,
+        NextPrayerWidget::class.java,
+        WholeDayWidget::class.java,
+        ForbiddenTimeWidget::class.java,
+    )
 
     /** Watches what the widgets show, and redraws them a moment after it changes. */
     fun start(app: MobileApplication) {
@@ -51,11 +69,17 @@ object WidgetRefresh {
                     update(app)
                 }
         }
+        app.scope.launch {
+            app.repository.states.collect { states -> app.dailyTotals.observe(states.values.sumOf { it.allTime }) }
+        }
         app.scope.launch { schedule(app) }
     }
 
     /** Redraws every widget for the current time, then sets the next alarm. */
     suspend fun update(context: Context) {
+        val app = context.applicationContext as MobileApplication
+        // Starts a new day for today's total, even if nothing has been counted yet.
+        app.dailyTotals.observe(app.repository.states.value.values.sumOf { it.allTime })
         WidgetClock.tick()
         all.forEach { it.updateAll(context) }
         schedule(context)
@@ -139,4 +163,32 @@ class CountdownWidgetReceiver : TasbihWidgetReceiver() {
 
 class NextPrayerWidgetReceiver : TasbihWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = NextPrayerWidget()
+}
+
+class CounterStripWidgetReceiver : TasbihWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = CounterStripWidget()
+}
+
+class SequenceWidgetReceiver : TasbihWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = SequenceWidget()
+}
+
+class WholeDayWidgetReceiver : TasbihWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = WholeDayWidget()
+}
+
+class ForbiddenTimeWidgetReceiver : TasbihWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = ForbiddenTimeWidget()
+}
+
+class MonthWidgetReceiver : TasbihWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = MonthWidget()
+}
+
+class WeekStreakWidgetReceiver : TasbihWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = WeekStreakWidget()
+}
+
+class HijriDateWidgetReceiver : TasbihWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = HijriDateWidget()
 }
