@@ -121,6 +121,7 @@ Tasbih checks this repository's releases at most once a day when you open it, an
 
 - **Phone:** tap **Update phone** and confirm Android's prompt. The first time, you'll need to allow Tasbih to install apps.
 - **Watch:** tap **Update watch**. The phone sends the update over the watch connection, which can take a few minutes. Then tap the notification on the watch and confirm.
+- **Release notes:** when an update is found, Settings lists the notes of every release newer than yours, newest first. After the phone updates, a **What's new** sheet shows them once on the first launch. The notes are saved when the update is found, so the sheet needs no extra download. If they're missing, the phone fetches them once, unless automatic checks are off. The watch doesn't show notes, because they're on the phone.
 
 Before installing, both devices check that the update is signed with the same key as the installed app, and Android enforces this too. Updates can't be silent, because Android requires your confirmation outside the Play Store. The updater can only update release builds, not debug ones.
 

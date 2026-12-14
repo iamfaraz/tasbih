@@ -22,6 +22,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -36,7 +37,10 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.tasbih.counter.mobile.ring.RingService
 import app.tasbih.counter.mobile.update.AppUpdater
+import app.tasbih.counter.mobile.update.WhatsNew
+import app.tasbih.counter.mobile.update.WhatsNewDialog
 import app.tasbih.counter.shared.TasbihApplication
+import app.tasbih.counter.shared.update.ReleaseInfo
 import app.tasbih.counter.shared.R as SharedR
 
 enum class Tab(val labelRes: Int, val iconRes: Int) {
@@ -73,11 +77,15 @@ private fun TasbihApp(app: TasbihApplication, startTab: Tab) {
     val values by app.settings.values.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val view = LocalView.current
+    var whatsNew by remember { mutableStateOf<List<ReleaseInfo>?>(null) }
 
     LaunchedEffect(Unit) {
         location.refresh()
         RingService.start(context)
         AppUpdater.checkIfDue(context)
+    }
+    LaunchedEffect(Unit) {
+        whatsNew = WhatsNew.pending(context)
     }
     LaunchedEffect(config, prayed) {
         PrayerScheduler.schedule(context)
@@ -97,6 +105,12 @@ private fun TasbihApp(app: TasbihApplication, startTab: Tab) {
             }
         }
         BottomBar(tab, onSelect = { tab = it })
+    }
+    whatsNew?.let { notes ->
+        WhatsNewDialog(notes) {
+            WhatsNew.markSeen(context)
+            whatsNew = null
+        }
     }
 }
 

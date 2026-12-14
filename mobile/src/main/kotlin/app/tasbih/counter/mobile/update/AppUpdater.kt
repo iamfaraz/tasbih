@@ -13,9 +13,11 @@ import app.tasbih.counter.mobile.Tab
 import app.tasbih.counter.shared.R
 import app.tasbih.counter.shared.update.ApkInstaller
 import app.tasbih.counter.shared.update.MAX_APK_BYTES
+import app.tasbih.counter.shared.update.ReleaseInfo
 import app.tasbih.counter.shared.update.UPDATE_CHANNEL_PATH
 import app.tasbih.counter.shared.update.isNewerVersion
 import app.tasbih.counter.shared.update.isTrustedDownload
+import app.tasbih.counter.shared.update.releasesSince
 import com.google.android.gms.wearable.ChannelClient
 import com.google.android.gms.wearable.Wearable
 import kotlinx.coroutines.CancellationException
@@ -29,6 +31,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withTimeoutOrNull
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -38,7 +41,13 @@ import java.io.OutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 
-data class AppRelease(val version: String, val phoneUrl: String?, val watchUrl: String?)
+/** [notes] holds every published release newer than the installed one, newest first. */
+data class AppRelease(
+    val version: String,
+    val phoneUrl: String?,
+    val watchUrl: String?,
+    val notes: List<ReleaseInfo> = emptyList(),
+)
 
 sealed interface UpdateState {
     data object Idle : UpdateState
@@ -53,6 +62,8 @@ sealed interface UpdateState {
 /** Checks this project's GitHub releases. Nothing installs without the person confirming. */
 object AppUpdater {
     private const val LATEST_URL = "https://api.github.com/repos/iamfaraz/tasbih/releases/latest"
+    private const val RELEASES_URL = "https://api.github.com/repos/iamfaraz/tasbih/releases?per_page=30"
+    private const val NOTES_CACHE = "release-notes.json"
     private const val MAX_RESPONSE_BYTES = 1024 * 1024
     private const val TIMEOUT_MS = 20_000
     private const val DAY_MS = 24 * 60 * 60 * 1000L
@@ -90,9 +101,11 @@ object AppUpdater {
         scope.launch {
             _state.value = UpdateState.Checking
             try {
-                val release = fetchLatest()
+                val latest = fetchLatest()
                 prefs(app).edit().putLong(KEY_LAST_CHECK, System.currentTimeMillis()).apply()
-                if (isNewerVersion(release.version, currentVersion(app))) {
+                val current = currentVersion(app)
+                if (isNewerVersion(latest.version, current)) {
+                    val release = latest.copy(notes = notesFor(app, current, latest.version))
                     _state.value = UpdateState.Available(release)
                     if (notify) showNotification(app, release)
                 } else {
@@ -183,6 +196,66 @@ object AppUpdater {
             setRequestProperty("Accept", "application/vnd.github+json")
             setRequestProperty("User-Agent", "Tasbih")
         }
+
+    /**
+     * The notes of every release between the installed version and [latest]. Notes are a
+     * nice-to-have, so a failure here never stops the update. They're also kept on the
+     * phone, so the "What's new" sheet can show them after the update without going online.
+     */
+    private fun notesFor(context: Context, current: String, latest: String): List<ReleaseInfo> = try {
+        releasesSince(fetchReleases(), current, upTo = latest).also { saveNotes(context, it) }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.w(TAG, "Couldn't fetch the release notes", e)
+        emptyList()
+    }
+
+    /** This project's releases, as GitHub lists them. Drafts and pre-releases are filtered later. */
+    fun fetchReleases(): List<ReleaseInfo> {
+        val connection = open(RELEASES_URL)
+        try {
+            if (connection.responseCode != HttpURLConnection.HTTP_OK) throw IOException("GitHub said ${connection.responseCode}")
+            val body = connection.inputStream.use(::readLimited).toString(Charsets.UTF_8)
+            val list = JSONArray(body)
+            return (0 until list.length()).map { list.getJSONObject(it) }.map {
+                ReleaseInfo(
+                    version = it.getString("tag_name"),
+                    notes = if (it.isNull("body")) "" else it.optString("body"),
+                    draft = it.optBoolean("draft"),
+                    prerelease = it.optBoolean("prerelease"),
+                )
+            }
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    private fun notesFile(context: Context) = File(File(context.filesDir, "update").apply { mkdirs() }, NOTES_CACHE)
+
+    private fun saveNotes(context: Context, notes: List<ReleaseInfo>) {
+        val json = JSONArray()
+        notes.forEach { json.put(JSONObject().put("version", it.version).put("notes", it.notes)) }
+        notesFile(context).writeText(json.toString())
+    }
+
+    /** The notes kept from the last check, or nothing if there are none or they can't be read. */
+    fun savedNotes(context: Context): List<ReleaseInfo> = try {
+        val file = notesFile(context)
+        if (!file.exists() || file.length() > MAX_RESPONSE_BYTES) {
+            emptyList()
+        } else {
+            val json = JSONArray(file.readText())
+            (0 until json.length()).map { json.getJSONObject(it) }
+                .map { ReleaseInfo(it.getString("version"), it.optString("notes")) }
+        }
+    } catch (e: Exception) {
+        emptyList()
+    }
+
+    fun clearSavedNotes(context: Context) {
+        notesFile(context).delete()
+    }
 
     private fun fetchLatest(): AppRelease {
         val connection = open(LATEST_URL)

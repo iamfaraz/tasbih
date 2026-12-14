@@ -188,6 +188,11 @@
     <string name="update_ready">Tasbih update ready</string>
     <string name="update_tap_install">Tap to install</string>
     <string name="update_install">Install</string>
+    <string name="update_changes_since">What\'s changed since %1$s</string>
+    <string name="whats_new_title">What\'s new</string>
+    <string name="whats_new_version">Tasbih %1$s</string>
+    <string name="whats_new_no_notes">No notes for this release.</string>
+    <string name="whats_new_done">Got it</string>
     <string name="reset">Reset</string>
     <string name="reset_question">Reset count?</string>
     <string name="cancel">Cancel</string>
