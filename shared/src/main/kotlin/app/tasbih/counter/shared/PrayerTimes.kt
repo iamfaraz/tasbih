@@ -57,6 +57,8 @@ data class PrayerConfig(
     val countdownEnabled: Boolean = false,
     /** Has the watch raise its own alert at each prayer time. */
     val watchAlerts: Boolean = false,
+    /** Shows the voluntary prayers, such as Ishraq and Duha, on the phone and watch. */
+    val showVoluntary: Boolean = false,
 ) {
     val hasLocation: Boolean
         get() = latitude != null && longitude != null
@@ -195,6 +197,7 @@ class PrayerStore(context: Context) {
             hijriAdjustment = prefs.getString(KEY_HIJRI, null)?.toIntOrNull(),
             countdownEnabled = prefs.getBoolean(KEY_COUNTDOWN, false),
             watchAlerts = prefs.getBoolean(KEY_WATCH_ALERTS, false),
+            showVoluntary = prefs.getBoolean(KEY_SHOW_VOLUNTARY, false),
         )
     )
     val config: StateFlow<PrayerConfig> = _config.asStateFlow()
@@ -232,6 +235,7 @@ class PrayerStore(context: Context) {
             .putString(KEY_HIJRI, next.hijriAdjustment?.toString())
             .putBoolean(KEY_COUNTDOWN, next.countdownEnabled)
             .putBoolean(KEY_WATCH_ALERTS, next.watchAlerts)
+            .putBoolean(KEY_SHOW_VOLUNTARY, next.showVoluntary)
             .apply {
                 next.alerts.forEach { (prayer, alert) ->
                     putBoolean(notifyKey(prayer), alert.notify)
@@ -255,6 +259,7 @@ class PrayerStore(context: Context) {
         const val KEY_HIJRI = "hijri_adjustment"
         const val KEY_COUNTDOWN = "countdown_enabled"
         const val KEY_WATCH_ALERTS = "watch_alerts"
+        const val KEY_SHOW_VOLUNTARY = "show_voluntary"
         const val KEY_PRAYED = "prayed"
         const val PRAYED_DAYS_KEPT = 7L
 

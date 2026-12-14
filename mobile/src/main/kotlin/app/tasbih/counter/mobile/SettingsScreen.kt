@@ -66,6 +66,8 @@ fun SettingsScreen(settings: TasbihSettings, store: PrayerStore, location: Locat
     val config by store.config.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val ring by remember { RingStore.get(context) }.status.collectAsStateWithLifecycle()
+    val startTabStore = remember { StartTabStore.get(context) }
+    val startTab by startTabStore.tab.collectAsStateWithLifecycle()
     var showingLocation by remember { mutableStateOf(false) }
     var showingRing by remember { mutableStateOf(false) }
 
@@ -148,6 +150,13 @@ fun SettingsScreen(settings: TasbihSettings, store: PrayerStore, location: Locat
             ) { on -> store.update { it.copy(countdownEnabled = on) } }
 
             SwitchCard(
+                SharedR.drawable.ic_sun,
+                stringResource(SharedR.string.voluntary_prayers),
+                stringResource(SharedR.string.voluntary_setting_note),
+                config.showVoluntary,
+            ) { on -> store.update { it.copy(showVoluntary = on) } }
+
+            SwitchCard(
                 SharedR.drawable.ic_bell,
                 stringResource(SharedR.string.watch_alerts_setting),
                 stringResource(SharedR.string.watch_alerts_note),
@@ -187,6 +196,22 @@ fun SettingsScreen(settings: TasbihSettings, store: PrayerStore, location: Locat
                 stringResource(SharedR.string.keep_screen_on_note),
                 values.keepScreenOn,
             ) { on -> settings.update { it.copy(keepScreenOn = on) } }
+
+            SectionLabel(SharedR.string.app_section)
+            SettingCard(
+                SharedR.drawable.ic_screen,
+                stringResource(SharedR.string.open_on),
+                stringResource(startTab.labelRes),
+            ) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    START_TABS.forEach { tab ->
+                        Pill(stringResource(tab.labelRes), tab == startTab) { startTabStore.set(tab) }
+                    }
+                }
+            }
 
             UpdateCard()
         }

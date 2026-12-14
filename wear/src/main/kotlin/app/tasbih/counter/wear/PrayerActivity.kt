@@ -26,6 +26,7 @@ import androidx.wear.compose.material3.Text
 import app.tasbih.counter.shared.ForbiddenSlot
 import app.tasbih.counter.shared.PrayerDay
 import app.tasbih.counter.shared.TasbihApplication
+import app.tasbih.counter.shared.shownEntries
 import app.tasbih.counter.shared.today
 import java.util.Date
 import app.tasbih.counter.shared.R as SharedR
@@ -40,8 +41,8 @@ class PrayerActivity : ComponentActivity() {
                 AppScaffold {
                     val config by store.config.collectAsStateWithLifecycle()
                     val day = config.today()
-                    val entries = day?.entries.orEmpty()
-                    val rows = day?.rows().orEmpty()
+                    val entries = day?.shownEntries(config.showVoluntary).orEmpty()
+                    val rows = day?.rows(entries).orEmpty()
                     val now = Date()
                     val next = entries.firstOrNull { it.second.after(now) }
                     val timeFormat = DateFormat.getTimeFormat(LocalContext.current)
@@ -111,8 +112,8 @@ private sealed interface ScheduleRow {
     data class Forbidden(val slot: ForbiddenSlot) : ScheduleRow
 }
 
-/** The day's times, with the forbidden times after sunrise and before Maghrib where they fall. */
-private fun PrayerDay.rows(): List<ScheduleRow> = entries.flatMap { entry ->
+/** [shown] times, with the forbidden times after sunrise and before Maghrib where they fall. */
+private fun PrayerDay.rows(shown: List<Pair<Int, Date>>): List<ScheduleRow> = shown.flatMap { entry ->
     val time = ScheduleRow.Time(entry)
     when (entry.first) {
         SharedR.string.prayer_sunrise -> listOf(time, ScheduleRow.Forbidden(forbiddenAfterSunrise))

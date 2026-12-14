@@ -48,6 +48,12 @@
     <string name="prayer_maghrib">Maghrib</string>
     <string name="prayer_isha">Isha</string>
     <string name="prayer_tahajjud">Tahajjud</string>
+    <string name="prayer_ishraq">Ishraq</string>
+    <string name="prayer_duha">Duha</string>
+    <string name="prayer_awwabin">Awwabin</string>
+    <string name="voluntary_prayers">Voluntary prayers</string>
+    <string name="voluntary_range">%1$s – %2$s</string>
+    <string name="voluntary_setting_note">Shows Ishraq, Duha (Chasht) and Awwabin times on your phone and watch</string>
     <string name="prayer_forbidden">Forbidden time</string>
     <string name="prayer_forbidden_range">%1$s – %2$s</string>
     <string name="prayer_forbidden_now">Prayer is forbidden until %1$s</string>
@@ -98,6 +104,8 @@
     <string name="sound_failed">Couldn\'t use that file. Try another audio file.</string>
     <string name="counting">Counting</string>
     <string name="prayers">Prayers</string>
+    <string name="app_section">App</string>
+    <string name="open_on">Open on</string>
     <string name="after_prayer_note">Subhan Allah 33, Alhamdulillah 33, Allahu Akbar 34</string>
     <string name="keep_screen_on_note">Stops the screen sleeping while you count</string>
     <string name="hijri_adjustment">Adjust the date</string>
