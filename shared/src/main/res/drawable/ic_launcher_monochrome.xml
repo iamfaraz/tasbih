@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Concept A in one colour for Android 13+ themed icons. The top bead is the same size as the others here. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- The thread joining the beads. -->
+    <path android:pathData="M75,54.5a21,21 0 1,1 -42,0a21,21 0 1,1 42,0" android:strokeColor="#FF000000" android:strokeAlpha="0.55" android:strokeWidth="1.4" />
+    <!-- The tassel cord and tassel. -->
+    <path android:pathData="M54,75.5V84.5" android:strokeColor="#FF000000" android:strokeWidth="1.6" android:strokeLineCap="round" />
+    <path android:fillColor="#FF000000" android:pathData="M50.5,84.5H57.5L59,90.5H49L50.5,84.5Z" />
+    <!-- The current bead, at the top. -->
+    <path android:fillColor="#FF000000" android:pathData="M49.40,33.00a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0" />
+    <path android:fillColor="#FF000000" android:pathData="M60.75,36.33a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0" />
+    <path android:fillColor="#FF000000" android:pathData="M68.50,45.28a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0" />
+    <path android:fillColor="#FF000000" android:pathData="M70.19,56.99a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0" />
+    <path android:fillColor="#FF000000" android:pathData="M65.27,67.75a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0" />
+    <path android:fillColor="#FF000000" android:pathData="M55.32,74.15a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0" />
+    <path android:fillColor="#FF000000" android:pathData="M43.48,74.15a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0" />
+    <path android:fillColor="#FF000000" android:pathData="M33.53,67.75a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0" />
+    <path android:fillColor="#FF000000" android:pathData="M28.61,56.99a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0" />
+    <path android:fillColor="#FF000000" android:pathData="M30.30,45.28a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0" />
+    <path android:fillColor="#FF000000" android:pathData="M38.05,36.33a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0" />
+</vector>
