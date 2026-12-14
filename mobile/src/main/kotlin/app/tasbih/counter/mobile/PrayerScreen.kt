@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,11 +69,32 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
         }
     }
     var showingLocation by remember { mutableStateOf(false) }
+    var showingCalendar by rememberSaveable { mutableStateOf(false) }
+    if (showingCalendar) {
+        PrayerCalendarScreen(config, onClose = { showingCalendar = false })
+        return
+    }
     val day = config.today()
     val period = currentPrayerPeriod(config, now, LocalDate.now())
 
     Column(Modifier.fillMaxSize()) {
         TopBar(stringResource(SharedR.string.prayer_times)) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(colors.card)
+                    .clickable { showingCalendar = true },
+            ) {
+                Icon(
+                    painterResource(SharedR.drawable.ic_calendar),
+                    contentDescription = stringResource(SharedR.string.calendar),
+                    tint = colors.ink,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            Spacer(Modifier.size(8.dp))
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
