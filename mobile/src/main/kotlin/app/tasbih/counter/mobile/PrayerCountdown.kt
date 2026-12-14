@@ -134,7 +134,7 @@ object PrayerCountdown {
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
     private fun buildLiveUpdate(context: Context, window: PrayerWindow, now: Date): Notification {
         val time = DateFormat.getTimeFormat(context)
-        val name = context.getString(window.prayer.nameRes)
+        val name = context.getString(window.prayer.nameResOn(window.day))
         val start = time.format(window.start)
         val end = time.format(window.end)
         val left = formatTimeLeft(window.end.time - now.time)
@@ -181,7 +181,7 @@ object PrayerCountdown {
 
     private fun buildClassic(context: Context, window: PrayerWindow, now: Date): Notification {
         val time = DateFormat.getTimeFormat(context)
-        val name = context.getString(window.prayer.nameRes)
+        val name = context.getString(window.prayer.nameResOn(window.day))
         val start = time.format(window.start)
         val end = time.format(window.end)
         val left = formatTimeLeft(window.end.time - now.time)

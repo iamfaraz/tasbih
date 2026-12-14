@@ -12,6 +12,7 @@ import android.net.Uri
 import android.text.format.DateFormat
 import app.tasbih.counter.shared.Prayer
 import app.tasbih.counter.shared.PrayerEvent
+import java.time.LocalDate
 import app.tasbih.counter.shared.R as SharedR
 
 /** Posts prayer alerts. The system mirrors them to the watch, buttons included. */
@@ -70,12 +71,19 @@ object PrayerNotifications {
         if (event.isReminder) {
             showReminder(context, event.prayer, event.endsAt.time, event.day.toString())
         } else {
-            showPrayerTime(context, event.prayer, soundUri, watchHasOwnAlert)
+            showPrayerTime(context, event.prayer, soundUri, watchHasOwnAlert, event.day)
         }
     }
 
-    fun showPrayerTime(context: Context, prayer: Prayer, soundUri: String?, localOnly: Boolean = false) {
-        val name = context.getString(prayer.nameRes)
+    /** @param day the prayer's day, which decides whether Dhuhr reads as Jummah. */
+    fun showPrayerTime(
+        context: Context,
+        prayer: Prayer,
+        soundUri: String?,
+        localOnly: Boolean = false,
+        day: LocalDate = LocalDate.now(),
+    ) {
+        val name = context.getString(prayer.nameResOn(day))
         val notification = Notification.Builder(context, prayerTimeChannel(context, soundUri))
             .setSmallIcon(SharedR.drawable.ic_launcher_foreground)
             .setContentTitle(name)
@@ -92,7 +100,7 @@ object PrayerNotifications {
 
     /** @param day the prayer's day to mark as prayed, or null for a test that records nothing. */
     fun showReminder(context: Context, prayer: Prayer, endsAt: Long, day: String?) {
-        val name = context.getString(prayer.nameRes)
+        val name = context.getString(prayer.nameResOn(day?.let(LocalDate::parse) ?: LocalDate.now()))
         val notificationId = prayer.ordinal + REMINDER_ID_OFFSET
         val time = DateFormat.getTimeFormat(context).format(endsAt)
         val notification = Notification.Builder(context, reminderChannel(context))

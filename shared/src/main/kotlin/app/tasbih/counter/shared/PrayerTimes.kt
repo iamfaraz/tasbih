@@ -62,8 +62,34 @@ data class PrayerConfig(
         get() = latitude != null && longitude != null
 }
 
-/** @param tahajjud start of the last third of the night that follows this day's Maghrib. */
+/**
+ * How long after sunrise, in minutes, prayer stays forbidden (makruh): until the sun has
+ * risen about a spear's length. Sources put this at 15 to 20 minutes; the longer one is
+ * used so a prayer started right after it is clear of the forbidden time.
+ */
+const val FORBIDDEN_AFTER_SUNRISE_MINUTES = 20
+
+/**
+ * How long before Maghrib, in minutes, prayer is forbidden (makruh): from when the sun
+ * turns pale yellow until it has set. Sources put this at 15 to 20 minutes; the longer
+ * one is used, as with [FORBIDDEN_AFTER_SUNRISE_MINUTES].
+ */
+const val FORBIDDEN_BEFORE_MAGHRIB_MINUTES = 20
+
+/** Which of the forbidden times a [ForbiddenSlot] is. */
+enum class ForbiddenTime { AFTER_SUNRISE, BEFORE_MAGHRIB }
+
+/** A stretch of the day, from [start] up to but not including [end], when prayer is forbidden. */
+data class ForbiddenSlot(val kind: ForbiddenTime, val start: Date, val end: Date) {
+    operator fun contains(time: Date): Boolean = !time.before(start) && time.before(end)
+}
+
+/**
+ * @param date the day these times are for, in the phone's time zone.
+ * @param tahajjud start of the last third of the night that follows this day's Maghrib.
+ */
 data class PrayerDay(
+    val date: LocalDate,
     val fajr: Date,
     val sunrise: Date,
     val dhuhr: Date,
@@ -72,12 +98,34 @@ data class PrayerDay(
     val isha: Date,
     val tahajjud: Date,
 ) {
-    /** Each time with the string naming it, in the order of the day. */
+    /** Forbidden from sunrise, so it follows Fajr's time straight on. */
+    val forbiddenAfterSunrise: ForbiddenSlot
+        get() = ForbiddenSlot(
+            ForbiddenTime.AFTER_SUNRISE,
+            sunrise,
+            Date(sunrise.time + FORBIDDEN_AFTER_SUNRISE_MINUTES * 60_000L),
+        )
+
+    /** Forbidden up to Maghrib, so it runs to the end of Asr's time. */
+    val forbiddenBeforeMaghrib: ForbiddenSlot
+        get() = ForbiddenSlot(
+            ForbiddenTime.BEFORE_MAGHRIB,
+            Date(maghrib.time - FORBIDDEN_BEFORE_MAGHRIB_MINUTES * 60_000L),
+            maghrib,
+        )
+
+    val forbiddenSlots: List<ForbiddenSlot>
+        get() = listOf(forbiddenAfterSunrise, forbiddenBeforeMaghrib)
+
+    /** The forbidden slot [time] falls in, or null if prayer is allowed then. */
+    fun forbiddenSlotAt(time: Date): ForbiddenSlot? = forbiddenSlots.firstOrNull { time in it }
+
+    /** Each time with the string naming it, in the order of the day. Dhuhr reads as Jummah on Fridays. */
     val entries: List<Pair<Int, Date>>
         get() = listOf(
             R.string.prayer_fajr to fajr,
             R.string.prayer_sunrise to sunrise,
-            R.string.prayer_dhuhr to dhuhr,
+            Prayer.DHUHR.nameResOn(date) to dhuhr,
             R.string.prayer_asr to asr,
             R.string.prayer_maghrib to maghrib,
             R.string.prayer_isha to isha,
@@ -103,6 +151,7 @@ fun calculatePrayerDay(
         parameters,
     )
     return PrayerDay(
+        date = date,
         fajr = times.fajr.toWholeMinute(),
         sunrise = times.sunrise.toWholeMinute(),
         dhuhr = times.dhuhr.toWholeMinute(),
