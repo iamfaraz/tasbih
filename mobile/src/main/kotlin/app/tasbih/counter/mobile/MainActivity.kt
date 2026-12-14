@@ -37,7 +37,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.tasbih.counter.mobile.ring.RingService
 import app.tasbih.counter.mobile.update.AppUpdater
 import app.tasbih.counter.shared.TasbihApplication
-import app.tasbih.counter.shared.toEnumOr
 import app.tasbih.counter.shared.R as SharedR
 
 enum class Tab(val labelRes: Int, val iconRes: Int) {
@@ -51,7 +50,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val app = application as TasbihApplication
-        val startTab = intent.getStringExtra(EXTRA_TAB).toEnumOr(Tab.TASBIH)
+        val startTab = chooseStartTab(intent.getStringExtra(EXTRA_TAB), StartTabStore.get(this).tab.value)
         setContent {
             TasbihTheme {
                 TasbihApp(app, startTab)

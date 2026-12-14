@@ -98,6 +98,8 @@
     <string name="sound_failed">Couldn\'t use that file. Try another audio file.</string>
     <string name="counting">Counting</string>
     <string name="prayers">Prayers</string>
+    <string name="app_section">App</string>
+    <string name="open_on">Open on</string>
     <string name="after_prayer_note">Subhan Allah 33, Alhamdulillah 33, Allahu Akbar 34</string>
     <string name="keep_screen_on_note">Stops the screen sleeping while you count</string>
     <string name="hijri_adjustment">Adjust the date</string>
