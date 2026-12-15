@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material You widget backgrounds and lines, light, as in the Figma designs: cards on surface container (tone 95), the countdown on surface container high (tone 90), dividers on outline variant. -->
+<resources>
+    <color name="widget_you_card">@android:color/system_neutral1_50</color>
+    <color name="widget_you_card_high">@android:color/system_neutral1_100</color>
+    <color name="widget_you_pill">@android:color/system_neutral1_50</color>
+    <color name="widget_you_line">@android:color/system_neutral2_200</color>
+</resources>

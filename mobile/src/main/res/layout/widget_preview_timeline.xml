@@ -9,7 +9,7 @@
     android:paddingTop="10dp"
     android:paddingEnd="16dp"
     android:paddingBottom="10dp"
-    android:background="@drawable/widget_preview_bg_surface_variant_36"
+    android:background="@drawable/widget_preview_bg_pill_36"
     android:orientation="vertical">
     <LinearLayout
         android:layout_width="match_parent"

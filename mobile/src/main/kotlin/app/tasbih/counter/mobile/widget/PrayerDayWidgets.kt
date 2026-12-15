@@ -85,8 +85,8 @@ private fun WholeDayContent(app: TasbihApplication) {
     val card = GlanceModifier
         .fillMaxSize()
         .appWidgetBackground()
-        .cornerRadius(24.dp)
-        .background(GlanceTheme.colors.surface)
+        .cornerRadius(CardRadius)
+        .background(widgetSurfaces.card)
     val day = days?.first
     val nextDay = days?.second
     if (day == null || nextDay == null) {
@@ -296,7 +296,7 @@ private fun ForbiddenTimeContent(app: TasbihApplication) {
         modifier = GlanceModifier
             .fillMaxSize()
             .appWidgetBackground()
-            .cornerRadius(36.dp)
+            .cornerRadius(PillRadius)
             .background(GlanceTheme.colors.errorContainer)
             .padding(horizontal = 10.dp, vertical = 8.dp)
             .clickable(actionStartActivity(WidgetLinks.tab(context, Tab.PRAYER))),

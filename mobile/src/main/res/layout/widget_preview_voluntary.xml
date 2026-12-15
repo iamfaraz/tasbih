@@ -9,7 +9,7 @@
     android:paddingTop="10dp"
     android:paddingEnd="12dp"
     android:paddingBottom="10dp"
-    android:background="@drawable/widget_preview_bg_surface_24"
+    android:background="@drawable/widget_preview_bg_card_28"
     android:orientation="vertical">
     <TextView
         android:layout_width="wrap_content"

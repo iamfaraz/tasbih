@@ -14,8 +14,10 @@ import androidx.glance.GlanceTheme
 import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
+import androidx.glance.LocalSize
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.cornerRadius
@@ -91,6 +93,9 @@ private fun DayStep.icon(): Int =
  * the date opens the calendar on today.
  */
 class CountdownWidget : GlanceAppWidget() {
+    // The layout follows the cell's height, so a short cell closes up rather than cutting off the date.
+    override val sizeMode = SizeMode.Exact
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val app = context.applicationContext as TasbihApplication
         WidgetClock.tick()
@@ -106,8 +111,8 @@ private fun CountdownContent(app: TasbihApplication) {
     val card = GlanceModifier
         .fillMaxSize()
         .appWidgetBackground()
-        .cornerRadius(24.dp)
-        .background(GlanceTheme.colors.surface)
+        .cornerRadius(CardRadius)
+        .background(widgetSurfaces.cardHigh)
     val next = nextStep(app)
     if (next == null) {
         Box(card) { NoLocation() }
@@ -120,55 +125,59 @@ private fun CountdownContent(app: TasbihApplication) {
     val name = context.getString(step.next.nameRes)
     val time = DateFormat.getTimeFormat(context).format(step.next.at)
 
-    Column(modifier = card.padding(14.dp)) {
+    // As in the design: the parts keep their spacing and sit together in the middle, so a
+    // taller widget gains room above and below rather than a gap in the middle.
+    val fit = CountdownFit.countdown(LocalSize.current.height.value)
+    Column(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = card.padding(horizontal = 16.dp, vertical = fit.padV.dp),
+    ) {
         Column(
             modifier = GlanceModifier
                 .fillMaxWidth()
-                .defaultWeight()
                 .clickable(actionStartActivity(WidgetLinks.tab(context, Tab.PRAYER))),
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = GlanceModifier
-                    .cornerRadius(10.dp)
-                    .background(GlanceTheme.colors.secondaryContainer)
-                    .padding(horizontal = 8.dp, vertical = 2.dp),
+                    .cornerRadius(12.dp)
+                    .background(GlanceTheme.colors.primaryContainer)
+                    .padding(horizontal = 8.dp, vertical = 3.dp),
             ) {
                 Image(
                     provider = ImageProvider(step.next.icon()),
                     contentDescription = null,
-                    colorFilter = ColorFilter.tint(GlanceTheme.colors.onSecondaryContainer),
-                    modifier = GlanceModifier.size(12.dp),
+                    colorFilter = ColorFilter.tint(GlanceTheme.colors.onPrimaryContainer),
+                    modifier = GlanceModifier.size(14.dp),
                 )
                 Spacer(GlanceModifier.width(4.dp))
                 Text(
                     context.getString(R.string.widget_next_prayer, name),
-                    style = TextStyle(color = GlanceTheme.colors.onSecondaryContainer, fontSize = 12.sp),
+                    style = TextStyle(color = GlanceTheme.colors.onPrimaryContainer, fontSize = 13.sp),
                     maxLines = 1,
                 )
             }
-            Text(
-                formatCountdown(step.millisLeft(now)),
-                style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 40.sp, fontWeight = FontWeight.Bold),
-                maxLines = 1,
-            )
+            Spacer(GlanceModifier.height(fit.gapAfterChip.dp))
+            BigNumber(formatCountdown(step.millisLeft(now)), COUNTDOWN_SP, GlanceTheme.colors.onSurface)
+            Spacer(GlanceModifier.height(fit.gapAfterNumber.dp))
             Text(
                 context.getString(R.string.widget_until, time),
-                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 13.sp),
+                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 14.sp),
                 maxLines = 1,
             )
         }
-        if (hijri != null) {
+        if (hijri != null && fit.showLower) {
+            Spacer(GlanceModifier.height(fit.gapBeforeLower.dp))
             Spacer(
                 GlanceModifier
                     .fillMaxWidth()
                     .height(1.dp)
-                    .background(GlanceTheme.colors.outline),
+                    .background(widgetSurfaces.line),
             )
             Column(
                 modifier = GlanceModifier
                     .fillMaxWidth()
-                    .padding(top = 6.dp)
+                    .padding(top = fit.gapBeforeLower.dp)
                     .clickable(actionStartActivity(WidgetLinks.calendar(context, date))),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -176,24 +185,30 @@ private fun CountdownContent(app: TasbihApplication) {
                         provider = ImageProvider(SharedR.drawable.ic_crescent),
                         contentDescription = null,
                         colorFilter = ColorFilter.tint(GlanceTheme.colors.primary),
-                        modifier = GlanceModifier.size(14.dp),
+                        modifier = GlanceModifier.size(18.dp),
                     )
-                    Spacer(GlanceModifier.width(6.dp))
+                    Spacer(GlanceModifier.width(8.dp))
                     Text(
                         hijri.toString(),
-                        style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 13.sp, fontWeight = FontWeight.Medium),
+                        style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Medium),
                         maxLines = 1,
                     )
                 }
-                Text(
-                    hijri.arabic,
-                    style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 13.sp),
-                    maxLines = 1,
-                )
+                if (fit.showArabic) {
+                    Spacer(GlanceModifier.height(2.dp))
+                    Text(
+                        hijri.arabic,
+                        style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 13.sp),
+                        maxLines = 1,
+                    )
+                }
             }
         }
     }
 }
+
+/** The size of the countdown widgets' big number, as in the design. */
+internal const val COUNTDOWN_SP = 44f
 
 /**
  * M3, the smallest prayer widget: the next prayer, its time and how long until it starts.
@@ -215,8 +230,8 @@ internal fun NextPrayerContent(app: TasbihApplication) {
     val chip = GlanceModifier
         .fillMaxSize()
         .appWidgetBackground()
-        .cornerRadius(36.dp)
-        .background(GlanceTheme.colors.surfaceVariant)
+        .cornerRadius(PillRadius)
+        .background(widgetSurfaces.pill)
     val next = nextPrayer(app)
     if (next == null) {
         Box(chip) { NoLocation() }

@@ -9,7 +9,7 @@
     android:paddingTop="8dp"
     android:paddingEnd="10dp"
     android:paddingBottom="8dp"
-    android:background="@drawable/widget_preview_bg_surface_variant_36"
+    android:background="@drawable/widget_preview_bg_pill_36"
     android:orientation="horizontal"
     android:gravity="center_vertical">
     <FrameLayout

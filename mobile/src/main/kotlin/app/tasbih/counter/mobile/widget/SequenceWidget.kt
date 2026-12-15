@@ -95,8 +95,8 @@ private fun SequenceContent(app: MobileApplication) {
         modifier = GlanceModifier
             .fillMaxSize()
             .appWidgetBackground()
-            .cornerRadius(24.dp)
-            .background(GlanceTheme.colors.surface)
+            .cornerRadius(CardRadius)
+            .background(widgetSurfaces.card)
             .padding(14.dp),
     ) {
         Box(

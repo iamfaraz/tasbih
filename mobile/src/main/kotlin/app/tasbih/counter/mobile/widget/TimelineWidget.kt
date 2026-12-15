@@ -86,8 +86,8 @@ private fun TimelineContent(app: TasbihApplication) {
     val pill = GlanceModifier
         .fillMaxSize()
         .appWidgetBackground()
-        .cornerRadius(36.dp)
-        .background(GlanceTheme.colors.surfaceVariant)
+        .cornerRadius(PillRadius)
+        .background(widgetSurfaces.pill)
         .clickable(actionStartActivity(WidgetLinks.tab(context, Tab.PRAYER)))
     val day = config.today(date)
     val days = config.daysAround(date)
@@ -135,7 +135,7 @@ private fun TimelineContent(app: TasbihApplication) {
         }
         if (layers != null) {
             Box(modifier = GlanceModifier.fillMaxWidth().height(BAR_DP.dp)) {
-                Layer(layers.track, ColorFilter.tint(GlanceTheme.colors.surface))
+                Layer(layers.track, ColorFilter.tint(widgetSurfaces.line))
                 Layer(layers.voluntary, ColorFilter.tint(GlanceTheme.colors.tertiary))
                 Layer(layers.forbidden, ColorFilter.tint(GlanceTheme.colors.error))
                 Layer(layers.marks, ColorFilter.tint(GlanceTheme.colors.onSurfaceVariant))

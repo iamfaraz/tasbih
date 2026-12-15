@@ -84,7 +84,7 @@ private fun CounterContent(app: TasbihApplication) {
         modifier = GlanceModifier
             .fillMaxSize()
             .appWidgetBackground()
-            .cornerRadius(24.dp)
+            .cornerRadius(CardRadius)
             .background(GlanceTheme.colors.primaryContainer)
             .padding(12.dp)
             .clickable(actionRunCallback<CountAction>())

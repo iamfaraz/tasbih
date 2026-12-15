@@ -5,107 +5,106 @@
     tools:ignore="HardcodedText,ContentDescription,UselessParent,UseCompoundDrawables,Overdraw,UseAppTint,RtlHardcoded"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingStart="14dp"
-    android:paddingTop="14dp"
-    android:paddingEnd="14dp"
-    android:paddingBottom="14dp"
-    android:background="@drawable/widget_preview_bg_surface_24"
-    android:orientation="vertical">
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:paddingStart="8dp"
-        android:paddingTop="2dp"
-        android:paddingEnd="8dp"
-        android:paddingBottom="2dp"
-        android:background="@drawable/widget_preview_bg_secondary_container_10"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-        <ImageView
-            android:layout_width="12dp"
-            android:layout_height="12dp"
-            android:src="@drawable/ic_sun"
-            android:scaleType="fitXY"
-            android:tint="@color/widget_preview_on_secondary_container"/>
-        <FrameLayout
-            android:layout_width="4dp"
-            android:layout_height="0dp"/>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Next · Asr"
-            android:textColor="@color/widget_preview_on_secondary_container"
-            android:textSize="12sp"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:includeFontPadding="false"/>
-    </LinearLayout>
-    <FrameLayout
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_weight="1"/>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="1:26"
-        android:textColor="@color/widget_preview_on_surface"
-        android:textSize="40sp"
-        android:maxLines="1"
-        android:ellipsize="end"
-        android:includeFontPadding="false"
-        android:textStyle="bold"/>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="until 3:36 PM"
-        android:textColor="@color/widget_preview_on_surface_variant"
-        android:textSize="13sp"
-        android:maxLines="1"
-        android:ellipsize="end"
-        android:includeFontPadding="false"/>
-    <FrameLayout
-        android:layout_width="0dp"
-        android:layout_height="6dp"/>
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/widget_preview_outline"/>
+    android:paddingStart="16dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="12dp"
+    android:background="@drawable/widget_preview_bg_card_high_28"
+    android:orientation="vertical"
+    android:gravity="center_vertical">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="6dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-        <ImageView
-            android:layout_width="14dp"
-            android:layout_height="14dp"
-            android:src="@drawable/ic_crescent"
-            android:scaleType="fitXY"
-            android:tint="@color/widget_preview_primary"/>
+        android:layout_gravity="center_vertical"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="8dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="3dp"
+            android:background="@drawable/widget_preview_bg_primary_container_12"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@drawable/ic_sun"
+                android:scaleType="fitXY"
+                android:tint="@color/widget_preview_on_primary_container"/>
+            <FrameLayout
+                android:layout_width="4dp"
+                android:layout_height="0dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Next · Asr"
+                android:textColor="@color/widget_preview_on_primary_container"
+                android:textSize="13sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"/>
+        </LinearLayout>
         <FrameLayout
-            android:layout_width="6dp"
-            android:layout_height="0dp"/>
+            android:layout_width="0dp"
+            android:layout_height="6dp"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="6 Rajab"
+            android:text="1:26"
             android:textColor="@color/widget_preview_on_surface"
-            android:textSize="13sp"
+            android:textSize="44sp"
             android:maxLines="1"
             android:ellipsize="end"
             android:includeFontPadding="false"
-            android:fontFamily="sans-serif-medium"/>
+            android:fontFamily="@font/dm_sans"
+            android:textStyle="bold"
+            android:letterSpacing="-0.04"/>
         <FrameLayout
-            android:layout_width="6dp"
-            android:layout_height="0dp"/>
+            android:layout_width="0dp"
+            android:layout_height="4dp"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="٦ رجب ١٤٤٨ هـ"
+            android:text="until 3:36 PM"
             android:textColor="@color/widget_preview_on_surface_variant"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:maxLines="1"
             android:ellipsize="end"
             android:includeFontPadding="false"/>
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="6dp"/>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/widget_preview_line"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_crescent"
+                android:scaleType="fitXY"
+                android:tint="@color/widget_preview_primary"/>
+            <FrameLayout
+                android:layout_width="8dp"
+                android:layout_height="0dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="6 Rajab 1448"
+                android:textColor="@color/widget_preview_on_surface"
+                android:textSize="15sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

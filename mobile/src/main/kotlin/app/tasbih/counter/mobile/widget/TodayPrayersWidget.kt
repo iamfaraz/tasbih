@@ -91,8 +91,8 @@ private fun TodayPrayersContent(app: TasbihApplication) {
     val card = GlanceModifier
         .fillMaxSize()
         .appWidgetBackground()
-        .cornerRadius(24.dp)
-        .background(GlanceTheme.colors.surface)
+        .cornerRadius(CardRadius)
+        .background(widgetSurfaces.card)
     val day = days?.first
     val nextDay = days?.second
     if (day == null || nextDay == null) {

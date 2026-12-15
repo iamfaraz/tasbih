@@ -87,8 +87,8 @@ private fun CounterStripContent(app: TasbihApplication) {
         modifier = GlanceModifier
             .fillMaxSize()
             .appWidgetBackground()
-            .cornerRadius(36.dp)
-            .background(GlanceTheme.colors.surfaceVariant)
+            .cornerRadius(PillRadius)
+            .background(widgetSurfaces.pill)
             .padding(horizontal = 10.dp, vertical = 8.dp),
     ) {
         Box(
@@ -138,7 +138,7 @@ private fun CounterStripContent(app: TasbihApplication) {
             LinearProgressIndicator(
                 progress = snapshot.progress,
                 color = GlanceTheme.colors.primary,
-                backgroundColor = GlanceTheme.colors.surface,
+                backgroundColor = widgetSurfaces.line,
                 modifier = GlanceModifier.fillMaxWidth().height(6.dp).cornerRadius(3.dp),
             )
         }

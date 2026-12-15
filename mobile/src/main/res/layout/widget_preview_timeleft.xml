@@ -5,28 +5,29 @@
     tools:ignore="HardcodedText,ContentDescription,UselessParent,UseCompoundDrawables,Overdraw,UseAppTint,RtlHardcoded"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingStart="14dp"
+    android:paddingStart="16dp"
     android:paddingTop="14dp"
-    android:paddingEnd="14dp"
+    android:paddingEnd="16dp"
     android:paddingBottom="14dp"
-    android:background="@drawable/widget_preview_bg_surface_24"
-    android:orientation="vertical">
+    android:background="@drawable/widget_preview_bg_card_high_28"
+    android:orientation="vertical"
+    android:gravity="center_vertical">
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:paddingStart="8dp"
-        android:paddingTop="2dp"
+        android:paddingTop="3dp"
         android:paddingEnd="8dp"
-        android:paddingBottom="2dp"
-        android:background="@drawable/widget_preview_bg_secondary_container_10"
+        android:paddingBottom="3dp"
+        android:background="@drawable/widget_preview_bg_primary_container_12"
         android:orientation="horizontal"
         android:gravity="center_vertical">
         <ImageView
-            android:layout_width="12dp"
-            android:layout_height="12dp"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
             android:src="@drawable/ic_sun"
             android:scaleType="fitXY"
-            android:tint="@color/widget_preview_on_secondary_container"/>
+            android:tint="@color/widget_preview_on_primary_container"/>
         <FrameLayout
             android:layout_width="4dp"
             android:layout_height="0dp"/>
@@ -34,42 +35,46 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Dhuhr"
-            android:textColor="@color/widget_preview_on_secondary_container"
-            android:textSize="12sp"
+            android:textColor="@color/widget_preview_on_primary_container"
+            android:textSize="13sp"
             android:maxLines="1"
             android:ellipsize="end"
             android:includeFontPadding="false"/>
     </LinearLayout>
     <FrameLayout
         android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_weight="1"/>
+        android:layout_height="10dp"/>
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="1:26"
         android:textColor="@color/widget_preview_on_surface"
-        android:textSize="40sp"
+        android:textSize="44sp"
         android:maxLines="1"
         android:ellipsize="end"
         android:includeFontPadding="false"
-        android:textStyle="bold"/>
+        android:fontFamily="@font/dm_sans"
+        android:textStyle="bold"
+        android:letterSpacing="-0.04"/>
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="8dp"/>
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="left · ends 3:36 PM"
         android:textColor="@color/widget_preview_on_surface_variant"
-        android:textSize="13sp"
+        android:textSize="14sp"
         android:maxLines="1"
         android:ellipsize="end"
         android:includeFontPadding="false"/>
     <FrameLayout
         android:layout_width="0dp"
-        android:layout_height="8dp"/>
+        android:layout_height="10dp"/>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="6dp"
-        android:background="@drawable/widget_preview_bg_surface_variant_3"
+        android:background="@drawable/widget_preview_bg_line_3"
         android:orientation="horizontal">
         <FrameLayout
             android:layout_width="0dp"

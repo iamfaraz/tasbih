@@ -17,4 +17,8 @@
     <color name="widget_preview_on_error">#FFFFFF</color>
     <color name="widget_preview_error_container">#FFDAD6</color>
     <color name="widget_preview_on_error_container">#410002</color>
+    <color name="widget_preview_card">#FFFDF8</color>
+    <color name="widget_preview_card_high">#FFFDF8</color>
+    <color name="widget_preview_pill">#FBF2E3</color>
+    <color name="widget_preview_line">#EBDDBF</color>
 </resources>

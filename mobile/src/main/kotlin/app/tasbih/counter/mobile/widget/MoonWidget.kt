@@ -82,8 +82,8 @@ private fun MoonContent(app: TasbihApplication) {
     val card = GlanceModifier
         .fillMaxSize()
         .appWidgetBackground()
-        .cornerRadius(24.dp)
-        .background(GlanceTheme.colors.surface)
+        .cornerRadius(CardRadius)
+        .background(widgetSurfaces.card)
         .clickable(actionStartActivity(WidgetLinks.calendar(context, date)))
     if (hijri == null) {
         // Outside the years the Hijri calendar covers there's nothing to show but the way in.
