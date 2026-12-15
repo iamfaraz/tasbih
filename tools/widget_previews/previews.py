@@ -44,9 +44,10 @@ APP_LIGHT = {
     "primary_container": "#F0DCAE", "on_primary_container": "#12302E",
     "secondary_container": "#FBF2E3", "on_secondary_container": "#12302E",
     "tertiary": "#C28F3E", "outline": "#5E716D",
+    "tertiary_container": "#F6E3BE", "on_tertiary_container": "#3A2A0A",
     "error": "#BA1A1A", "on_error": "#FFFFFF", "error_container": "#FFDAD6", "on_error_container": "#410002",
     # As widget_colors.xml has them: paper cards, sand pills, lines in the empty-bead sand.
-    "card": "#FFFDF8", "card_high": "#FFFDF8", "pill": "#FBF2E3", "line": "#EBDDBF",
+    "card": "#FFFDF8", "card_high": "#FFFDF8", "pill": "#FBF2E3", "line": "#EBDDBF", "track": "#EBDDBF",
 }
 APP_DARK = {
     "surface": "#0F1C1B", "on_surface": "#F6EEDF",
@@ -55,8 +56,9 @@ APP_DARK = {
     "primary_container": "#2B4340", "on_primary_container": "#F6EEDF",
     "secondary_container": "#182A28", "on_secondary_container": "#F6EEDF",
     "tertiary": "#E3B765", "outline": "#A7B5B0",
+    "tertiary_container": "#4A3A1C", "on_tertiary_container": "#F6E3BE",
     "error": "#FFB4AB", "on_error": "#690005", "error_container": "#93000A", "on_error_container": "#FFDAD6",
-    "card": "#0F1C1B", "card_high": "#0F1C1B", "pill": "#182A28", "line": "#2B403C",
+    "card": "#0F1C1B", "card_high": "#0F1C1B", "pill": "#182A28", "line": "#2B403C", "track": "#2B403C",
 }
 # Material You, from the wallpaper's tonal palettes, as Material 3's dynamic schemes map them.
 DYNAMIC_LIGHT = {
@@ -66,9 +68,11 @@ DYNAMIC_LIGHT = {
     "primary_container": "@android:color/system_accent1_100", "on_primary_container": "@android:color/system_accent1_900",
     "secondary_container": "@android:color/system_accent2_100", "on_secondary_container": "@android:color/system_accent2_900",
     "tertiary": "@android:color/system_accent3_600", "outline": "@android:color/system_neutral2_500",
+    "tertiary_container": "@android:color/system_accent3_100", "on_tertiary_container": "@android:color/system_accent3_900",
     # The roles the Figma designs use that Glance lacks, as widget_colors.xml has them.
     "card": "@android:color/system_neutral1_50", "card_high": "@android:color/system_neutral1_100",
     "pill": "@android:color/system_neutral1_50", "line": "@android:color/system_neutral2_200",
+    "track": "@android:color/system_neutral2_100",
 }
 DYNAMIC_DARK = {
     "surface": "@android:color/system_neutral1_900", "on_surface": "@android:color/system_neutral1_100",
@@ -77,8 +81,10 @@ DYNAMIC_DARK = {
     "primary_container": "@android:color/system_accent1_700", "on_primary_container": "@android:color/system_accent1_100",
     "secondary_container": "@android:color/system_accent2_700", "on_secondary_container": "@android:color/system_accent2_100",
     "tertiary": "@android:color/system_accent3_200", "outline": "@android:color/system_neutral2_400",
+    "tertiary_container": "@android:color/system_accent3_700", "on_tertiary_container": "@android:color/system_accent3_100",
     "card": "@android:color/system_neutral1_900", "card_high": "@android:color/system_neutral1_800",
-    "pill": "@android:color/system_neutral1_900", "line": "@android:color/system_neutral2_700",
+    "pill": "@android:color/system_neutral1_800", "line": "@android:color/system_neutral2_700",
+    "track": "@android:color/system_neutral2_700",
 }
 
 
@@ -164,7 +170,7 @@ def timeline_paths():
         return f'    <path android:fillColor="@color/{COLOR_PREFIX}{color}" android:pathData="{d}" />'
 
     top, bottom = 2, 10
-    paths = [rect(TL_INSET, top, TL_W - TL_INSET, bottom, 4, "line")]
+    paths = [rect(TL_INSET, top, TL_W - TL_INSET, bottom, 4, "track")]
     paths += [rect(tl_x(a), top, tl_x(b), bottom, 2, "tertiary") for a, b in VOLUNTARY]
     paths += [rect(tl_x(a), top, tl_x(b), bottom, 2, "error") for a, b in FORBIDDEN]
     for t in (FAJR, DHUHR, ASR, MAGHRIB, ISHA):
@@ -227,10 +233,10 @@ def pill(text, bg, ink, size=12, radius=10, pad=(8, 2), icon=None, bold=False, i
 
 def day_header():
     return H(
-        T("Tuesday", "on_surface", 15, bold=True),
+        T("Tuesday", "on_surface", 17, bold=True),
         Gap(w=8),
-        T("6 Rajab 1448", "on_surface_variant", 13, weight=1, w=0),
-        pill("Lahore", "secondary_container", "on_secondary_container", radius=12, pad=(8, 3), icon="ic_pin"),
+        T("6 Rajab 1448", "on_surface_variant", 14, weight=1, w=0),
+        pill("Lahore", "secondary_container", "on_secondary_container", size=13, radius=14, pad=(10, 4), icon="ic_pin", icon_size=14),
         pad=(4, 0), gravity="center_vertical",
     )
 
@@ -247,12 +253,14 @@ def prayed_circle(prayed, color):
 # --------------------------------------------------------------------------------------------
 
 def counter():
+    # As in M1: a thick ring, the count in big digits, the phrase in Arabic as the app names it.
     return V(
-        ring(96, 70, "surface", "primary", centred(
-            T("23", "on_primary_container", 26, medium=True),
-            T("of 33", "on_surface_variant", 12),
+        ring(96, 70, "track", "primary", centred(
+            T("23", "on_primary_container", 29, font="display"),
+            T("of 33", "on_primary_container", 13),
         )),
-        T("Subhan Allah", "on_primary_container", 18, pad=(8, 2)),
+        Gap(h=2),
+        T("سُبْحَانَ اللّٰهِ", "on_primary_container", 18, font="arabic", pad=(8, 0)),
         bg="primary_container", radius=28, pad=12, gravity="center",
     )
 
@@ -261,14 +269,14 @@ def strip():
     return H(
         circle_icon(48, "primary", "widget_plus", "on_primary", 24),
         V(
-            H(T("Subhan Allah", "on_surface_variant", 15, bold=True),
-              T("  23/33", "on_surface_variant", 13),
-              T(" · round 2", "outline", 12)),
+            H(T("Subhan Allah", "on_surface", 16, medium=True),
+              T("  23/33", "on_surface_variant", 14),
+              T(" · round 2", "on_surface_variant", 12)),
             Gap(h=6),
-            Bar(0.7, 6, "primary", "line"),
-            w=0, h="wrap", weight=1, margin=(10, 0),
+            Bar(0.7, 6, "primary", "track"),
+            w=0, h="wrap", weight=1, margin=(12, 0),
         ),
-        circle_icon(36, "secondary_container", "widget_reset", "on_secondary_container", 20),
+        circle_icon(40, "secondary_container", "widget_reset", "on_secondary_container", 20),
         h="match", bg="pill", radius=36, pad=(10, 8), gravity="center_vertical",
     )
 
@@ -347,41 +355,43 @@ def countdown():
 
 def next_prayer():
     return H(
-        circle_icon(40, "primary", "ic_sun", "on_primary", 22),
-        Gap(w=10),
-        V(T("Asr", "on_surface_variant", 16, medium=True), T("in 1h 26m", "primary", 13), w=0, h="wrap", weight=1),
+        circle_icon(44, "primary_container", "ic_sun", "on_primary_container", 24),
+        Gap(w=12),
+        V(T("Asr", "on_surface", 17, medium=True), T("in 1h 26m", "primary", 14), w=0, h="wrap", weight=1),
         h="match", bg="pill", radius=36, pad=(10, 8), gravity="center_vertical",
     )
 
 
-def day_row(name, time, ink="on_surface", bg=None, icon=None, tag=None, note=None, bold=False, end=None):
+def day_row(name, time, ink="on_surface", bg=None, icon=None, tag=None, tag_colors=("secondary_container", "on_secondary_container"),
+            note=None, bold=False, end=None):
     kids = []
     if icon:
         kids += [I(icon, ink, 14), Gap(w=8)]
     kids.append(T(name, ink, 14, bold=bold))
     if tag:
-        kids += [Gap(w=6), pill(tag, "secondary_container", "on_secondary_container", size=10, radius=8, pad=(6, 1))]
+        kids += [Gap(w=6), pill(tag, tag_colors[0], tag_colors[1], size=10, radius=8, pad=(6, 1))]
     if note:
         kids += [Gap(w=6), T(note, ink, 11)]
     kids += [Gap(weight=1), T(time, ink, 14, bold=bold)]
     if end:
         kids += [Gap(w=4), end]
-    return H(*kids, h=32, bg=bg, radius=10 if bg else 0, pad=(8, 0), margin=(0, 1), gravity="center_vertical")
+    return H(*kids, h=32, bg=bg, radius=16 if bg else 0, pad=(10, 0), margin=(0, 1), gravity="center_vertical")
 
 
 def whole_day():
+    voluntary = ("tertiary_container", "on_tertiary_container")
     return V(
         day_header(),
         Gap(h=6),
         day_row("Fajr", "5:34 AM", end=prayed_circle(True, "primary")),
         day_row("Sunrise", "6:59 AM", ink="on_surface_variant", icon="ic_sun"),
-        day_row("Forbidden time", "6:59 – 7:19", ink="error", icon="widget_warning"),
-        day_row("Ishraq", "7:19 – 9:32", ink="on_surface_variant", tag="voluntary"),
-        day_row("Duha", "9:32 – 11:57", ink="on_surface_variant", tag="voluntary"),
+        day_row("Forbidden time", "6:59 – 7:19", ink="on_error_container", bg="error_container", icon="widget_warning"),
+        day_row("Ishraq", "7:19 – 9:32", ink="on_surface_variant", tag="voluntary", tag_colors=voluntary),
+        day_row("Duha", "9:32 – 11:57", ink="on_surface_variant", tag="voluntary", tag_colors=voluntary),
         day_row("Dhuhr", "12:07 PM", end=prayed_circle(True, "primary")),
-        day_row("Asr", "3:36 PM", ink="on_primary_container", bg="primary_container", note="in 1h 26m", bold=True,
-                end=prayed_circle(False, "on_primary_container")),
-        day_row("Forbidden time", "4:53 – 5:13", ink="error", icon="widget_warning"),
+        day_row("Asr", "3:36 PM", ink="primary", bg="primary_container", note="in 1h 26m", bold=True,
+                end=prayed_circle(False, "primary")),
+        day_row("Forbidden time", "4:53 – 5:13", ink="on_error_container", bg="error_container", icon="widget_warning"),
         day_row("Maghrib", "5:13 PM", end=prayed_circle(False, "primary")),
         bg="card", radius=28, pad=(12, 10),
     )
@@ -389,11 +399,11 @@ def whole_day():
 
 def forbidden():
     return H(
-        circle_icon(40, "error", "widget_warning", "on_error", 20),
-        Gap(w=10),
-        V(T("Forbidden time", "on_error_container", 15, bold=True),
-          T("Before Maghrib, until 5:13 PM", "on_error_container", 12), w=0, h="wrap", weight=1),
-        ring(44, 60, "surface", "error", T("12m", "on_error_container", 11, bold=True, lgravity="center")),
+        circle_icon(48, "error", "widget_warning", "on_error", 24),
+        Gap(w=12),
+        V(T("Forbidden time", "on_error_container", 17, medium=True),
+          T("Before Maghrib, until 5:13 PM", "on_error_container", 13), w=0, h="wrap", weight=1),
+        ring(44, 60, "card", "error", T("12m", "on_error_container", 12, medium=True, lgravity="center")),
         h="match", bg="error_container", radius=36, pad=(10, 8), gravity="center_vertical",
     )
 
@@ -405,13 +415,14 @@ def month():
     def cell(day, marked):
         if day is None:
             return F(w=0, h="match", weight=1)
-        is_today = day == 15
-        number = F(T(str(day), "on_primary" if is_today else "on_surface", 14, bold=is_today, lgravity="center"),
-                   w=26, h=26, bg="primary" if is_today else None, radius=13 if is_today else 0)
-        dots = F(I("widget_dots_5", "line", (28, 4)),
-                 *([I(f"widget_dots_{marked}", "primary", (28, 4))] if marked else []), w=28, h=4)
-        return F(V(number, Gap(h=2), dots, w="wrap", h="wrap", gravity="center_horizontal", lgravity="center"),
-                 w=0, h="match", weight=1)
+        is_today, future = day == 15, day > 15
+        ink = "on_primary" if is_today else "outline" if future else "on_surface"
+        dots = F(I("widget_dots_5", "primary_container" if is_today else "track", (28, 4)),
+                 *([I(f"widget_dots_{marked}", "on_primary" if is_today else "primary", (28, 4))] if marked else []), w=28, h=4)
+        box = V(T(str(day), ink, 14, bold=is_today, medium=not is_today), Gap(h=2), dots,
+                w="wrap", h="wrap", gravity="center_horizontal", lgravity="center", pad=(4, 3),
+                bg="primary" if is_today else None, radius=10 if is_today else 0)
+        return F(box, w=0, h="match", weight=1)
 
     # December 2026 starts on a Tuesday; weeks start on Monday.
     days = [None] + list(range(1, 32))
@@ -437,8 +448,9 @@ def week():
         is_today = day == 15
         return F(
             V(T(name, "on_primary_container" if is_today else "on_surface_variant", 12), Gap(h=4),
-              ring(28, pct, "line", "primary",
-                   T(str(day), "on_primary_container" if is_today else "on_surface", 12, bold=is_today, lgravity="center")),
+              ring(28, pct, "track", "primary",
+                   T(str(day), "on_primary_container" if is_today else "on_surface", 12, bold=is_today, medium=not is_today,
+                     lgravity="center")),
               w="wrap", h="wrap", gravity="center_horizontal", pad=4, lgravity="center",
               bg="primary_container" if is_today else None, radius=16 if is_today else 0),
             w=0, h="match", weight=1,
@@ -465,7 +477,7 @@ def time_left():
         Gap(h=8),
         T("left · ends 3:36 PM", "on_surface_variant", 14),
         Gap(h=10),
-        Bar(1 - (NOW - DHUHR) / (ASR - DHUHR), 6, "primary", "line"),
+        Bar(1 - (NOW - DHUHR) / (ASR - DHUHR), 6, "primary", "track"),
         bg="card_high", radius=28, pad=(16, 14), gravity="center_vertical",
     )
 

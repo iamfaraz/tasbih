@@ -125,7 +125,7 @@ private fun TimeLeftContent(app: TasbihApplication) {
             )
         }
         Spacer(GlanceModifier.height(fit.gapAfterChip.dp))
-        BigNumber(formatCountdown(millisLeft), COUNTDOWN_SP, GlanceTheme.colors.onSurface)
+        BigNumber(formatCountdown(millisLeft), COUNTDOWN_SP, GlanceTheme.colors.onSurface, maxWidthDp = LocalSize.current.width.value - 32f)
         Spacer(GlanceModifier.height(fit.gapAfterNumber.dp))
         Text(
             if (window.active) {
@@ -143,7 +143,7 @@ private fun TimeLeftContent(app: TasbihApplication) {
             LinearProgressIndicator(
                 progress = progress,
                 color = GlanceTheme.colors.primary,
-                backgroundColor = widgetSurfaces.line,
+                backgroundColor = widgetSurfaces.track,
                 modifier = GlanceModifier.fillMaxWidth().height(6.dp).cornerRadius(3.dp),
             )
         }

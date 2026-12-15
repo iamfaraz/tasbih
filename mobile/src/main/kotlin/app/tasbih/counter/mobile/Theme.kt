@@ -129,6 +129,9 @@ fun widgetAppScheme(dark: Boolean): ColorScheme {
         secondaryContainer = palette.card,
         onSecondaryContainer = palette.ink,
         tertiary = palette.gold,
+        // Gold chips for the voluntary prayers, in place of Material's stock pink.
+        tertiaryContainer = if (dark) Color(0xFF4A3A1C) else Color(0xFFF6E3BE),
+        onTertiaryContainer = if (dark) Color(0xFFF6E3BE) else Color(0xFF3A2A0A),
         surfaceVariant = palette.card,
         outlineVariant = palette.line,
     )

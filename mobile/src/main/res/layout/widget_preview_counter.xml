@@ -20,7 +20,7 @@
             android:layout_height="96dp"
             android:src="@drawable/widget_ring_track"
             android:scaleType="fitXY"
-            android:tint="@color/widget_preview_surface"/>
+            android:tint="@color/widget_preview_track"/>
         <ImageView
             android:layout_width="96dp"
             android:layout_height="96dp"
@@ -38,33 +38,37 @@
                 android:layout_height="wrap_content"
                 android:text="23"
                 android:textColor="@color/widget_preview_on_primary_container"
-                android:textSize="26sp"
+                android:textSize="29sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
-                android:fontFamily="sans-serif-medium"/>
+                android:fontFamily="@font/dm_sans"
+                android:textStyle="bold"
+                android:letterSpacing="-0.04"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="of 33"
-                android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="12sp"
+                android:textColor="@color/widget_preview_on_primary_container"
+                android:textSize="13sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:includeFontPadding="false"/>
         </LinearLayout>
     </FrameLayout>
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="2dp"/>
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:paddingStart="8dp"
-        android:paddingTop="2dp"
         android:paddingEnd="8dp"
-        android:paddingBottom="2dp"
-        android:text="Subhan Allah"
+        android:text="سُبْحَانَ اللّٰهِ"
         android:textColor="@color/widget_preview_on_primary_container"
         android:textSize="18sp"
         android:maxLines="1"
         android:ellipsize="end"
-        android:includeFontPadding="false"/>
+        android:includeFontPadding="false"
+        android:fontFamily="@font/amiri"/>
 </LinearLayout>

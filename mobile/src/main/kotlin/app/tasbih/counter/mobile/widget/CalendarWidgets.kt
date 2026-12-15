@@ -139,7 +139,7 @@ private fun MonthContent(app: TasbihApplication) {
             Row(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
                 week.forEach { date ->
                     val marked = if (date == null || prayed.isEmpty()) 0 else app.prayerStore.prayedCount(date)
-                    DayCell(date, date == today, marked, GlanceModifier.defaultWeight())
+                    DayCell(date, date == today, date != null && date.isAfter(today), marked, GlanceModifier.defaultWeight())
                 }
             }
         }
@@ -167,53 +167,61 @@ private fun MonthArrow(icon: Int, by: Long, label: String) {
 }
 
 @Composable
-private fun DayCell(date: LocalDate?, isToday: Boolean, marked: Int, modifier: GlanceModifier) {
+private fun DayCell(date: LocalDate?, isToday: Boolean, isFuture: Boolean, marked: Int, modifier: GlanceModifier) {
     if (date == null) {
         Spacer(modifier)
         return
     }
     val context = LocalContext.current
     val dateLabel = date.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault()))
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalAlignment = Alignment.CenterVertically,
+    // As in the design: today is one filled rounded box around its number and dots,
+    // and days still to come are greyed out.
+    val numberInk = when {
+        isToday -> GlanceTheme.colors.onPrimary
+        isFuture -> GlanceTheme.colors.outline
+        else -> GlanceTheme.colors.onSurface
+    }
+    val dotTrack = if (isToday) GlanceTheme.colors.primaryContainer else widgetSurfaces.track
+    val dotFill = if (isToday) GlanceTheme.colors.onPrimary else GlanceTheme.colors.primary
+    Box(
+        contentAlignment = Alignment.Center,
         modifier = modifier
             .fillMaxSize()
             .clickable(actionStartActivity(WidgetLinks.calendar(context, date)))
             .semantics { contentDescription = context.getString(R.string.widget_prayed_count, dateLabel, marked) },
     ) {
-        val number = if (isToday) {
-            GlanceModifier.size(26.dp).cornerRadius(13.dp).background(GlanceTheme.colors.primary)
+        val cell = if (isToday) {
+            GlanceModifier.padding(horizontal = 4.dp, vertical = 3.dp).cornerRadius(10.dp).background(GlanceTheme.colors.primary)
         } else {
-            GlanceModifier.size(26.dp)
+            GlanceModifier.padding(horizontal = 4.dp, vertical = 3.dp)
         }
-        Box(contentAlignment = Alignment.Center, modifier = number) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = cell) {
             Text(
                 date.dayOfMonth.toString(),
                 style = TextStyle(
-                    color = if (isToday) GlanceTheme.colors.onPrimary else GlanceTheme.colors.onSurface,
+                    color = numberInk,
                     fontSize = 14.sp,
-                    fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
+                    fontWeight = if (isToday) FontWeight.Bold else FontWeight.Medium,
                     textAlign = TextAlign.Center,
                 ),
                 maxLines = 1,
             )
-        }
-        Spacer(GlanceModifier.height(2.dp))
-        Box {
-            Image(
-                provider = ImageProvider(R.drawable.widget_dots_5),
-                contentDescription = null,
-                colorFilter = ColorFilter.tint(widgetSurfaces.line),
-                modifier = GlanceModifier.width(DOTS_W.dp).height(DOTS_H.dp),
-            )
-            if (marked > 0) {
+            Spacer(GlanceModifier.height(2.dp))
+            Box {
                 Image(
-                    provider = ImageProvider(DOTS[marked.coerceIn(1, DOTS.size) - 1]),
+                    provider = ImageProvider(R.drawable.widget_dots_5),
                     contentDescription = null,
-                    colorFilter = ColorFilter.tint(GlanceTheme.colors.primary),
+                    colorFilter = ColorFilter.tint(dotTrack),
                     modifier = GlanceModifier.width(DOTS_W.dp).height(DOTS_H.dp),
                 )
+                if (marked > 0) {
+                    Image(
+                        provider = ImageProvider(DOTS[marked.coerceIn(1, DOTS.size) - 1]),
+                        contentDescription = null,
+                        colorFilter = ColorFilter.tint(dotFill),
+                        modifier = GlanceModifier.width(DOTS_W.dp).height(DOTS_H.dp),
+                    )
+                }
             }
         }
     }
@@ -314,7 +322,7 @@ private fun StreakColumn(day: StreakDay, modifier: GlanceModifier) {
                 Image(
                     provider = ImageProvider(R.drawable.widget_ring_track),
                     contentDescription = null,
-                    colorFilter = ColorFilter.tint(widgetSurfaces.line),
+                    colorFilter = ColorFilter.tint(widgetSurfaces.track),
                     modifier = GlanceModifier.size(28.dp),
                 )
                 if (day.prayed > 0) {
@@ -330,7 +338,7 @@ private fun StreakColumn(day: StreakDay, modifier: GlanceModifier) {
                     style = TextStyle(
                         color = if (day.isToday) GlanceTheme.colors.onPrimaryContainer else GlanceTheme.colors.onSurface,
                         fontSize = 12.sp,
-                        fontWeight = if (day.isToday) FontWeight.Bold else FontWeight.Normal,
+                        fontWeight = if (day.isToday) FontWeight.Bold else FontWeight.Medium,
                     ),
                     maxLines = 1,
                 )

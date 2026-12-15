@@ -5,4 +5,6 @@
     <color name="widget_you_card_high">@android:color/system_neutral1_100</color>
     <color name="widget_you_pill">@android:color/system_neutral1_50</color>
     <color name="widget_you_line">@android:color/system_neutral2_200</color>
+    <!-- Ring and bar tracks and empty dots: surface variant, a step lighter than the lines. -->
+    <color name="widget_you_track">@android:color/system_neutral2_100</color>
 </resources>

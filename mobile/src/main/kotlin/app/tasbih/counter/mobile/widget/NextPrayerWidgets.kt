@@ -158,7 +158,7 @@ private fun CountdownContent(app: TasbihApplication) {
                 )
             }
             Spacer(GlanceModifier.height(fit.gapAfterChip.dp))
-            BigNumber(formatCountdown(step.millisLeft(now)), COUNTDOWN_SP, GlanceTheme.colors.onSurface)
+            BigNumber(formatCountdown(step.millisLeft(now)), COUNTDOWN_SP, GlanceTheme.colors.onSurface, maxWidthDp = LocalSize.current.width.value - 32f)
             Spacer(GlanceModifier.height(fit.gapAfterNumber.dp))
             Text(
                 context.getString(R.string.widget_until, time),
@@ -249,25 +249,25 @@ internal fun NextPrayerContent(app: TasbihApplication) {
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = GlanceModifier.size(40.dp).cornerRadius(20.dp).background(GlanceTheme.colors.primary),
+            modifier = GlanceModifier.size(44.dp).cornerRadius(22.dp).background(GlanceTheme.colors.primaryContainer),
         ) {
             Image(
                 provider = ImageProvider(period.next.icon()),
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(GlanceTheme.colors.onPrimary),
-                modifier = GlanceModifier.size(22.dp),
+                colorFilter = ColorFilter.tint(GlanceTheme.colors.onPrimaryContainer),
+                modifier = GlanceModifier.size(24.dp),
             )
         }
-        Spacer(GlanceModifier.width(10.dp))
+        Spacer(GlanceModifier.width(12.dp))
         Column {
             Text(
                 "$name $time",
-                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 16.sp, fontWeight = FontWeight.Medium),
+                style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 17.sp, fontWeight = FontWeight.Medium),
                 maxLines = 1,
             )
             Text(
                 context.getString(R.string.widget_in, formatTimeLeft(period.nextStart.time - now.time)),
-                style = TextStyle(color = GlanceTheme.colors.primary, fontSize = 13.sp),
+                style = TextStyle(color = GlanceTheme.colors.primary, fontSize = 14.sp),
                 maxLines = 1,
             )
         }

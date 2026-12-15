@@ -5,8 +5,10 @@
     <color name="widget_app_card_high">#0F1C1B</color>
     <color name="widget_app_pill">#182A28</color>
     <color name="widget_app_line">#2B403C</color>
+    <color name="widget_app_track">#2B403C</color>
     <color name="widget_you_card">#0F1C1B</color>
     <color name="widget_you_card_high">#0F1C1B</color>
     <color name="widget_you_pill">#182A28</color>
     <color name="widget_you_line">#2B403C</color>
+    <color name="widget_you_track">#2B403C</color>
 </resources>

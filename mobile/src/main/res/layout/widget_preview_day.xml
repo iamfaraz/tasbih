@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             android:text="Tuesday"
             android:textColor="@color/widget_preview_on_surface"
-            android:textSize="15sp"
+            android:textSize="17sp"
             android:maxLines="1"
             android:ellipsize="end"
             android:includeFontPadding="false"
@@ -37,23 +37,23 @@
             android:layout_weight="1"
             android:text="6 Rajab 1448"
             android:textColor="@color/widget_preview_on_surface_variant"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:maxLines="1"
             android:ellipsize="end"
             android:includeFontPadding="false"/>
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingStart="8dp"
-            android:paddingTop="3dp"
-            android:paddingEnd="8dp"
-            android:paddingBottom="3dp"
-            android:background="@drawable/widget_preview_bg_secondary_container_12"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:background="@drawable/widget_preview_bg_secondary_container_14"
             android:orientation="horizontal"
             android:gravity="center_vertical">
             <ImageView
-                android:layout_width="12dp"
-                android:layout_height="12dp"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
                 android:src="@drawable/ic_pin"
                 android:scaleType="fitXY"
                 android:tint="@color/widget_preview_on_secondary_container"/>
@@ -65,7 +65,7 @@
                 android:layout_height="wrap_content"
                 android:text="Lahore"
                 android:textColor="@color/widget_preview_on_secondary_container"
-                android:textSize="12sp"
+                android:textSize="13sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:includeFontPadding="false"/>
@@ -79,8 +79,8 @@
         android:layout_height="32dp"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="1dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
         android:orientation="horizontal"
         android:gravity="center_vertical">
         <TextView
@@ -132,8 +132,8 @@
         android:layout_height="32dp"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="1dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
         android:orientation="horizontal"
         android:gravity="center_vertical">
         <ImageView
@@ -173,8 +173,9 @@
         android:layout_height="32dp"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="1dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:background="@drawable/widget_preview_bg_error_container_16"
         android:orientation="horizontal"
         android:gravity="center_vertical">
         <ImageView
@@ -182,7 +183,7 @@
             android:layout_height="14dp"
             android:src="@drawable/widget_warning"
             android:scaleType="fitXY"
-            android:tint="@color/widget_preview_error"/>
+            android:tint="@color/widget_preview_on_error_container"/>
         <FrameLayout
             android:layout_width="8dp"
             android:layout_height="0dp"/>
@@ -190,7 +191,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Forbidden time"
-            android:textColor="@color/widget_preview_error"
+            android:textColor="@color/widget_preview_on_error_container"
             android:textSize="14sp"
             android:maxLines="1"
             android:ellipsize="end"
@@ -203,7 +204,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="6:59 – 7:19"
-            android:textColor="@color/widget_preview_error"
+            android:textColor="@color/widget_preview_on_error_container"
             android:textSize="14sp"
             android:maxLines="1"
             android:ellipsize="end"
@@ -214,8 +215,8 @@
         android:layout_height="32dp"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="1dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
         android:orientation="horizontal"
         android:gravity="center_vertical">
         <TextView
@@ -237,14 +238,14 @@
             android:paddingTop="1dp"
             android:paddingEnd="6dp"
             android:paddingBottom="1dp"
-            android:background="@drawable/widget_preview_bg_secondary_container_8"
+            android:background="@drawable/widget_preview_bg_tertiary_container_8"
             android:orientation="horizontal"
             android:gravity="center_vertical">
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="voluntary"
-                android:textColor="@color/widget_preview_on_secondary_container"
+                android:textColor="@color/widget_preview_on_tertiary_container"
                 android:textSize="10sp"
                 android:maxLines="1"
                 android:ellipsize="end"
@@ -269,8 +270,8 @@
         android:layout_height="32dp"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="1dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
         android:orientation="horizontal"
         android:gravity="center_vertical">
         <TextView
@@ -292,14 +293,14 @@
             android:paddingTop="1dp"
             android:paddingEnd="6dp"
             android:paddingBottom="1dp"
-            android:background="@drawable/widget_preview_bg_secondary_container_8"
+            android:background="@drawable/widget_preview_bg_tertiary_container_8"
             android:orientation="horizontal"
             android:gravity="center_vertical">
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="voluntary"
-                android:textColor="@color/widget_preview_on_secondary_container"
+                android:textColor="@color/widget_preview_on_tertiary_container"
                 android:textSize="10sp"
                 android:maxLines="1"
                 android:ellipsize="end"
@@ -324,8 +325,8 @@
         android:layout_height="32dp"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="1dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
         android:orientation="horizontal"
         android:gravity="center_vertical">
         <TextView
@@ -377,16 +378,16 @@
         android:layout_height="32dp"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="1dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        android:background="@drawable/widget_preview_bg_primary_container_10"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:background="@drawable/widget_preview_bg_primary_container_16"
         android:orientation="horizontal"
         android:gravity="center_vertical">
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Asr"
-            android:textColor="@color/widget_preview_on_primary_container"
+            android:textColor="@color/widget_preview_primary"
             android:textSize="14sp"
             android:maxLines="1"
             android:ellipsize="end"
@@ -399,7 +400,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="in 1h 26m"
-            android:textColor="@color/widget_preview_on_primary_container"
+            android:textColor="@color/widget_preview_primary"
             android:textSize="11sp"
             android:maxLines="1"
             android:ellipsize="end"
@@ -412,7 +413,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="3:36 PM"
-            android:textColor="@color/widget_preview_on_primary_container"
+            android:textColor="@color/widget_preview_primary"
             android:textSize="14sp"
             android:maxLines="1"
             android:ellipsize="end"
@@ -430,7 +431,7 @@
                 android:layout_gravity="center"
                 android:src="@drawable/widget_circle_outline"
                 android:scaleType="fitXY"
-                android:tint="@color/widget_preview_on_primary_container"/>
+                android:tint="@color/widget_preview_primary"/>
         </FrameLayout>
     </LinearLayout>
     <LinearLayout
@@ -438,8 +439,9 @@
         android:layout_height="32dp"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="1dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:background="@drawable/widget_preview_bg_error_container_16"
         android:orientation="horizontal"
         android:gravity="center_vertical">
         <ImageView
@@ -447,7 +449,7 @@
             android:layout_height="14dp"
             android:src="@drawable/widget_warning"
             android:scaleType="fitXY"
-            android:tint="@color/widget_preview_error"/>
+            android:tint="@color/widget_preview_on_error_container"/>
         <FrameLayout
             android:layout_width="8dp"
             android:layout_height="0dp"/>
@@ -455,7 +457,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Forbidden time"
-            android:textColor="@color/widget_preview_error"
+            android:textColor="@color/widget_preview_on_error_container"
             android:textSize="14sp"
             android:maxLines="1"
             android:ellipsize="end"
@@ -468,7 +470,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="4:53 – 5:13"
-            android:textColor="@color/widget_preview_error"
+            android:textColor="@color/widget_preview_on_error_container"
             android:textSize="14sp"
             android:maxLines="1"
             android:ellipsize="end"
@@ -479,8 +481,8 @@
         android:layout_height="32dp"
         android:layout_marginTop="1dp"
         android:layout_marginBottom="1dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
         android:orientation="horizontal"
         android:gravity="center_vertical">
         <TextView

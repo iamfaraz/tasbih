@@ -64,8 +64,10 @@ class WidgetSurfaces(
     val cardHigh: ColorProvider,
     /** Behind the pill-shaped widgets. */
     val pill: ColorProvider,
-    /** Dividers, ring tracks and empty dots. */
+    /** Dividers. */
     val line: ColorProvider,
+    /** Ring and bar tracks and empty dots, a step lighter than [line]. */
+    val track: ColorProvider,
 )
 
 private val YouSurfaces = WidgetSurfaces(
@@ -73,6 +75,7 @@ private val YouSurfaces = WidgetSurfaces(
     cardHigh = ColorProvider(R.color.widget_you_card_high),
     pill = ColorProvider(R.color.widget_you_pill),
     line = ColorProvider(R.color.widget_you_line),
+    track = ColorProvider(R.color.widget_you_track),
 )
 
 /** The app's own colours: paper cards and sand pills, as before, with lines in the empty-bead sand. */
@@ -81,6 +84,7 @@ private val AppSurfaces = WidgetSurfaces(
     cardHigh = ColorProvider(R.color.widget_app_card_high),
     pill = ColorProvider(R.color.widget_app_pill),
     line = ColorProvider(R.color.widget_app_line),
+    track = ColorProvider(R.color.widget_app_track),
 )
 
 private val LocalWidgetSurfaces = staticCompositionLocalOf { AppSurfaces }
@@ -115,23 +119,76 @@ fun WidgetTheme(content: @Composable () -> Unit) {
  * number is drawn as a picture, white for the widget to tint, and read out as [text].
  */
 @Composable
-fun BigNumber(text: String, sizeSp: Float, color: ColorProvider, modifier: GlanceModifier = GlanceModifier) {
+fun BigNumber(
+    text: String,
+    sizeSp: Float,
+    color: ColorProvider,
+    modifier: GlanceModifier = GlanceModifier,
+    weight: Int = BIG_NUMBER_WEIGHT,
+    spacing: Float = BIG_NUMBER_SPACING,
+    maxWidthDp: Float? = null,
+) = TextPicture(text, sizeSp, color, SharedR.font.dm_sans, "'wght' $weight, 'opsz' 40", spacing, digitsOnly = true, maxWidthDp, modifier)
+
+/**
+ * Arabic, such as a dhikr's name, set in Amiri as the app and the designs set it, drawn as a
+ * picture for the same reason as [BigNumber].
+ */
+@Composable
+fun ArabicText(
+    text: String,
+    sizeSp: Float,
+    color: ColorProvider,
+    modifier: GlanceModifier = GlanceModifier,
+    maxWidthDp: Float? = null,
+) = TextPicture(text, sizeSp, color, SharedR.font.amiri, null, 0f, digitsOnly = false, maxWidthDp, modifier)
+
+/**
+ * Draws [text] in a bundled font as a picture, white for the widget to tint. A [digitsOnly]
+ * picture is cut to the height of the digits, so it doesn't jump as the number changes;
+ * any other picture keeps the font's ascent and descent, for marks above and below the letters.
+ * Text wider than [maxWidthDp] is drawn smaller to fit, as a picture can't wrap or fade.
+ */
+@Composable
+private fun TextPicture(
+    text: String,
+    sizeSp: Float,
+    color: ColorProvider,
+    font: Int,
+    variation: String?,
+    spacing: Float,
+    digitsOnly: Boolean,
+    maxWidthDp: Float?,
+    modifier: GlanceModifier,
+) {
     val context = LocalContext.current
     val metrics = context.resources.displayMetrics
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        typeface = context.resources.getFont(SharedR.font.dm_sans)
+        typeface = context.resources.getFont(font)
         textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sizeSp, metrics)
-        setFontVariationSettings("'wght' $BIG_NUMBER_WEIGHT, 'opsz' 40")
-        letterSpacing = BIG_NUMBER_SPACING
+        if (variation != null) setFontVariationSettings(variation)
+        letterSpacing = spacing
         this.color = android.graphics.Color.WHITE
     }
-    // Every digit is as tall as the others, so the picture's height doesn't jump as the number changes.
-    val digits = Rect().also { paint.getTextBounds("0123456789", 0, 10, it) }
+    if (maxWidthDp != null) {
+        val room = maxWidthDp * metrics.density * 0.94f
+        val wide = paint.measureText(text)
+        if (wide > room && room > 0f) paint.textSize *= room / wide
+    }
     val margin = (paint.textSize * 0.06f).toInt() + 1
-    val widthPx = (paint.measureText(text) + 2 * margin).toInt().coerceIn(1, MAX_NUMBER_PX)
-    val heightPx = (digits.height() + 2 * margin).coerceIn(1, MAX_NUMBER_PX)
+    val top: Float
+    val bottom: Float
+    if (digitsOnly) {
+        val digits = Rect().also { paint.getTextBounds("0123456789", 0, 10, it) }
+        top = digits.top.toFloat()
+        bottom = digits.bottom.toFloat()
+    } else {
+        top = paint.fontMetrics.ascent
+        bottom = paint.fontMetrics.descent
+    }
+    val widthPx = (paint.measureText(text) + 2 * margin).toInt().coerceIn(1, MAX_PICTURE_PX)
+    val heightPx = (bottom - top + 2 * margin).toInt().coerceIn(1, MAX_PICTURE_PX)
     val bitmap = Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888)
-    Canvas(bitmap).drawText(text, margin.toFloat(), (margin - digits.top).toFloat(), paint)
+    Canvas(bitmap).drawText(text, margin.toFloat(), margin - top, paint)
     Image(
         provider = ImageProvider(bitmap),
         contentDescription = text,
@@ -143,7 +200,7 @@ fun BigNumber(text: String, sizeSp: Float, color: ColorProvider, modifier: Glanc
 /** DM Sans Bold, as the designs set their countdowns, with the letters drawn 4% closer. */
 private const val BIG_NUMBER_WEIGHT = 700
 private const val BIG_NUMBER_SPACING = -0.04f
-private const val MAX_NUMBER_PX = 900
+private const val MAX_PICTURE_PX = 2000
 
 /**
  * The time widgets draw for. Widgets read it as state, so moving it on redraws any widget

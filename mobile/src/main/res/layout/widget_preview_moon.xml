@@ -83,7 +83,8 @@
         android:textSize="13sp"
         android:maxLines="1"
         android:ellipsize="end"
-        android:includeFontPadding="false"/>
+        android:includeFontPadding="false"
+        android:fontFamily="@font/amiri"/>
     <FrameLayout
         android:layout_width="0dp"
         android:layout_height="6dp"/>

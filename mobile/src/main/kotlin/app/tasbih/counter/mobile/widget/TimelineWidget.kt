@@ -135,7 +135,7 @@ private fun TimelineContent(app: TasbihApplication) {
         }
         if (layers != null) {
             Box(modifier = GlanceModifier.fillMaxWidth().height(BAR_DP.dp)) {
-                Layer(layers.track, ColorFilter.tint(widgetSurfaces.line))
+                Layer(layers.track, ColorFilter.tint(widgetSurfaces.track))
                 Layer(layers.voluntary, ColorFilter.tint(GlanceTheme.colors.tertiary))
                 Layer(layers.forbidden, ColorFilter.tint(GlanceTheme.colors.error))
                 Layer(layers.marks, ColorFilter.tint(GlanceTheme.colors.onSurfaceVariant))

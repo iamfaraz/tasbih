@@ -46,7 +46,7 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_line"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
@@ -62,7 +62,8 @@
                     android:textSize="12sp"
                     android:maxLines="1"
                     android:ellipsize="end"
-                    android:includeFontPadding="false"/>
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-medium"/>
             </FrameLayout>
         </LinearLayout>
     </FrameLayout>
@@ -100,7 +101,7 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_line"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
@@ -116,7 +117,8 @@
                     android:textSize="12sp"
                     android:maxLines="1"
                     android:ellipsize="end"
-                    android:includeFontPadding="false"/>
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-medium"/>
             </FrameLayout>
         </LinearLayout>
     </FrameLayout>
@@ -154,7 +156,7 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_line"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
@@ -170,7 +172,8 @@
                     android:textSize="12sp"
                     android:maxLines="1"
                     android:ellipsize="end"
-                    android:includeFontPadding="false"/>
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-medium"/>
             </FrameLayout>
         </LinearLayout>
     </FrameLayout>
@@ -208,7 +211,7 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_line"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
@@ -224,7 +227,8 @@
                     android:textSize="12sp"
                     android:maxLines="1"
                     android:ellipsize="end"
-                    android:includeFontPadding="false"/>
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-medium"/>
             </FrameLayout>
         </LinearLayout>
     </FrameLayout>
@@ -262,7 +266,7 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_line"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
@@ -278,7 +282,8 @@
                     android:textSize="12sp"
                     android:maxLines="1"
                     android:ellipsize="end"
-                    android:includeFontPadding="false"/>
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-medium"/>
             </FrameLayout>
         </LinearLayout>
     </FrameLayout>
@@ -316,7 +321,7 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_line"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
@@ -332,7 +337,8 @@
                     android:textSize="12sp"
                     android:maxLines="1"
                     android:ellipsize="end"
-                    android:includeFontPadding="false"/>
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-medium"/>
             </FrameLayout>
         </LinearLayout>
     </FrameLayout>
@@ -371,7 +377,7 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_line"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"

@@ -126,14 +126,14 @@ internal fun DayHeader(date: LocalDate, hijri: HijriDay?, place: String) {
     ) {
         Text(
             date.dayOfWeek.getDisplayName(DayStyle.FULL, Locale.getDefault()),
-            style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Bold),
+            style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 17.sp, fontWeight = FontWeight.Bold),
             maxLines = 1,
         )
         if (hijri != null) {
             Spacer(GlanceModifier.width(8.dp))
             Text(
                 hijri.toString(),
-                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 13.sp),
+                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 14.sp),
                 maxLines = 1,
                 modifier = GlanceModifier.defaultWeight(),
             )
@@ -149,20 +149,20 @@ private fun PlacePill(place: String) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = GlanceModifier
-            .cornerRadius(12.dp)
+            .cornerRadius(14.dp)
             .background(GlanceTheme.colors.secondaryContainer)
-            .padding(horizontal = 8.dp, vertical = 3.dp),
+            .padding(horizontal = 10.dp, vertical = 4.dp),
     ) {
         Image(
             provider = ImageProvider(SharedR.drawable.ic_pin),
             contentDescription = null,
             colorFilter = ColorFilter.tint(GlanceTheme.colors.onSecondaryContainer),
-            modifier = GlanceModifier.size(12.dp),
+            modifier = GlanceModifier.size(14.dp),
         )
         Spacer(GlanceModifier.width(4.dp))
         Text(
             place,
-            style = TextStyle(color = GlanceTheme.colors.onSecondaryContainer, fontSize = 12.sp),
+            style = TextStyle(color = GlanceTheme.colors.onSecondaryContainer, fontSize = 13.sp),
             maxLines = 1,
         )
     }

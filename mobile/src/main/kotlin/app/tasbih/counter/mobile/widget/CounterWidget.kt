@@ -40,7 +40,6 @@ import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.semantics.contentDescription
 import androidx.glance.semantics.semantics
-import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import app.tasbih.counter.mobile.R
@@ -74,7 +73,7 @@ private fun CounterContent(app: TasbihApplication) {
     val snapshot = counterSnapshot(states, settings)
     val name = settings.customNames[snapshot.tasbih] ?: context.getString(snapshot.tasbih.nameRes)
     val size = LocalSize.current
-    val ring: Dp = (min(size.width - 24.dp, size.height - 48.dp)).coerceAtLeast(56.dp)
+    val ring: Dp = (min(size.width - 24.dp, size.height - 52.dp)).coerceAtLeast(56.dp)
     val ringPx = (ring.value * context.resources.displayMetrics.density).toInt()
     val countLabel = context.getString(R.string.widget_count_one)
 
@@ -94,7 +93,7 @@ private fun CounterContent(app: TasbihApplication) {
             Image(
                 provider = ImageProvider(R.drawable.widget_ring_track),
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(GlanceTheme.colors.surface),
+                colorFilter = ColorFilter.tint(widgetSurfaces.track),
                 modifier = GlanceModifier.size(ring),
             )
             Image(
@@ -104,30 +103,42 @@ private fun CounterContent(app: TasbihApplication) {
                 modifier = GlanceModifier.size(ring),
             )
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
+                // DM Sans, a little lighter and looser than the countdowns, as in the design.
+                BigNumber(
                     snapshot.total.toString(),
-                    style = TextStyle(
-                        color = GlanceTheme.colors.onPrimaryContainer,
-                        fontSize = (ring.value * 0.26f).coerceIn(20f, 44f).sp,
-                        fontWeight = FontWeight.Medium,
-                    ),
-                    maxLines = 1,
+                    (ring.value * 0.3f).coerceIn(20f, 52f),
+                    GlanceTheme.colors.onPrimaryContainer,
+                    weight = 600,
+                    spacing = -0.02f,
+                    maxWidthDp = ring.value * 0.7f,
                 )
                 Text(
                     context.getString(SharedR.string.of_round, snapshot.roundSize),
-                    style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 12.sp),
+                    style = TextStyle(color = GlanceTheme.colors.onPrimaryContainer, fontSize = 13.sp),
                     maxLines = 1,
                 )
             }
         }
-        Text(
-            name,
-            style = TextStyle(color = GlanceTheme.colors.onPrimaryContainer, fontSize = 18.sp),
-            maxLines = 1,
-            modifier = GlanceModifier
-                .padding(horizontal = 8.dp, vertical = 2.dp)
-                .clickable(actionStartActivity(WidgetLinks.tab(context, Tab.TASBIH))),
-        )
+        val openCounter = GlanceModifier
+            .padding(horizontal = 8.dp)
+            .clickable(actionStartActivity(WidgetLinks.tab(context, Tab.TASBIH)))
+        if (name.any { Character.UnicodeBlock.of(it) == Character.UnicodeBlock.ARABIC }) {
+            // The design sets the dhikr in Amiri, as the app does.
+            ArabicText(
+                name,
+                (ring.value * 0.17f).coerceIn(16f, 24f),
+                GlanceTheme.colors.onPrimaryContainer,
+                modifier = openCounter,
+                maxWidthDp = size.width.value - 40f,
+            )
+        } else {
+            Text(
+                name,
+                style = TextStyle(color = GlanceTheme.colors.onPrimaryContainer, fontSize = 18.sp),
+                maxLines = 1,
+                modifier = openCounter.padding(vertical = 2.dp),
+            )
+        }
     }
 }
 

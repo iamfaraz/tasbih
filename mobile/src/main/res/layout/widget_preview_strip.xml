@@ -28,8 +28,8 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
         android:orientation="vertical">
         <LinearLayout
             android:layout_width="match_parent"
@@ -39,18 +39,18 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Subhan Allah"
-                android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="15sp"
+                android:textColor="@color/widget_preview_on_surface"
+                android:textSize="16sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
-                android:textStyle="bold"/>
+                android:fontFamily="sans-serif-medium"/>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="  23/33"
                 android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="13sp"
+                android:textSize="14sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:includeFontPadding="false"/>
@@ -58,7 +58,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text=" · round 2"
-                android:textColor="@color/widget_preview_outline"
+                android:textColor="@color/widget_preview_on_surface_variant"
                 android:textSize="12sp"
                 android:maxLines="1"
                 android:ellipsize="end"
@@ -70,7 +70,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="6dp"
-            android:background="@drawable/widget_preview_bg_line_3"
+            android:background="@drawable/widget_preview_bg_track_3"
             android:orientation="horizontal">
             <FrameLayout
                 android:layout_width="0dp"
@@ -84,9 +84,9 @@
         </LinearLayout>
     </LinearLayout>
     <FrameLayout
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:background="@drawable/widget_preview_bg_secondary_container_18">
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/widget_preview_bg_secondary_container_20">
         <ImageView
             android:layout_width="20dp"
             android:layout_height="20dp"

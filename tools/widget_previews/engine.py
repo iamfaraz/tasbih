@@ -185,6 +185,8 @@ class XmlWriter:
                 a["android:fontFamily"] = "@font/dm_sans"
                 a["android:textStyle"] = "bold"
                 a["android:letterSpacing"] = _num(DISPLAY_SPACING)
+            elif node.font == "arabic":
+                a["android:fontFamily"] = "@font/amiri"
             elif node.weight_font == "bold":
                 a["android:textStyle"] = "bold"
             elif node.weight_font == "medium":
