@@ -2,6 +2,8 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_hijri_description"
     android:initialLayout="@layout/glance_default_loading_layout"
+    android:previewLayout="@layout/widget_preview_hijri"
+    android:previewImage="@drawable/widget_preview_image_hijri"
     android:minWidth="110dp"
     android:minHeight="40dp"
     android:minResizeWidth="110dp"
