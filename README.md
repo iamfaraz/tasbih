@@ -78,6 +78,11 @@ The voluntary prayers use these times, the same for every school:
   - **Month at a glance** (4×4): the month with its Hijri months and a dot for each prayer marked. Tap a day to open it in the calendar.
   - **Week streak** (4×1): the last seven days, each ring filling as that day's prayers are marked.
   - **Hijri date** (2×1): today's Hijri date, which moves on at Maghrib.
+- **Live wallpapers**, set from Settings or the phone's wallpaper picker. The light follows your prayer times, from a starry Tahajjud through Fajr, midday, Maghrib and Isha:
+  - **Masjid an-Nabawi:** the Green Dome and minaret, floodlit at night.
+  - **Fairy Meadows:** Nanga Parbat above the pines, with huts that light up after dark. The picture is a drawn stand-in for now.
+  - The sun follows its real path over your location, and shadows move to the other side as it crosses. The moon's phase follows the Hijri date.
+  - **Live weather** (optional, in Settings): clouds, rain and dust from [Open-Meteo](https://open-meteo.com), checked at most once an hour with your location rounded to about 11 km. It's off by default, and the sky stays clear without it.
 
 ### Watch
 
