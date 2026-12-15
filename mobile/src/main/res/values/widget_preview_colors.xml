@@ -13,8 +13,15 @@
     <color name="widget_preview_on_secondary_container">#12302E</color>
     <color name="widget_preview_tertiary">#C28F3E</color>
     <color name="widget_preview_outline">#5E716D</color>
+    <color name="widget_preview_tertiary_container">#F6E3BE</color>
+    <color name="widget_preview_on_tertiary_container">#3A2A0A</color>
     <color name="widget_preview_error">#BA1A1A</color>
     <color name="widget_preview_on_error">#FFFFFF</color>
     <color name="widget_preview_error_container">#FFDAD6</color>
     <color name="widget_preview_on_error_container">#410002</color>
+    <color name="widget_preview_card">#FFFDF8</color>
+    <color name="widget_preview_card_high">#FFFDF8</color>
+    <color name="widget_preview_pill">#FBF2E3</color>
+    <color name="widget_preview_line">#EBDDBF</color>
+    <color name="widget_preview_track">#EBDDBF</color>
 </resources>

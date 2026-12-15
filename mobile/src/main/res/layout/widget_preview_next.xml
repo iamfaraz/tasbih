@@ -9,23 +9,23 @@
     android:paddingTop="8dp"
     android:paddingEnd="10dp"
     android:paddingBottom="8dp"
-    android:background="@drawable/widget_preview_bg_surface_variant_36"
+    android:background="@drawable/widget_preview_bg_pill_36"
     android:orientation="horizontal"
     android:gravity="center_vertical">
     <FrameLayout
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="@drawable/widget_preview_bg_primary_20">
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/widget_preview_bg_primary_container_22">
         <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:layout_gravity="center"
             android:src="@drawable/ic_sun"
             android:scaleType="fitXY"
-            android:tint="@color/widget_preview_on_primary"/>
+            android:tint="@color/widget_preview_on_primary_container"/>
     </FrameLayout>
     <FrameLayout
-        android:layout_width="10dp"
+        android:layout_width="12dp"
         android:layout_height="0dp"/>
     <LinearLayout
         android:layout_width="0dp"
@@ -36,8 +36,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Asr"
-            android:textColor="@color/widget_preview_on_surface_variant"
-            android:textSize="16sp"
+            android:textColor="@color/widget_preview_on_surface"
+            android:textSize="17sp"
             android:maxLines="1"
             android:ellipsize="end"
             android:includeFontPadding="false"
@@ -47,7 +47,7 @@
             android:layout_height="wrap_content"
             android:text="in 1h 26m"
             android:textColor="@color/widget_preview_primary"
-            android:textSize="13sp"
+            android:textSize="14sp"
             android:maxLines="1"
             android:ellipsize="end"
             android:includeFontPadding="false"/>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget backgrounds and lines, light. widget_app_* are the app's own colours: paper cards and sand pills as before, and lines in the empty-bead sand. widget_you_* are Material You's and only differ from Android 12 (values-v31); these copies are never shown. -->
+<resources>
+    <color name="widget_app_card">#FFFDF8</color>
+    <color name="widget_app_card_high">#FFFDF8</color>
+    <color name="widget_app_pill">#FBF2E3</color>
+    <color name="widget_app_line">#EBDDBF</color>
+    <color name="widget_app_track">#EBDDBF</color>
+    <color name="widget_you_card">#FFFDF8</color>
+    <color name="widget_you_card_high">#FFFDF8</color>
+    <color name="widget_you_pill">#FBF2E3</color>
+    <color name="widget_you_line">#EBDDBF</color>
+    <color name="widget_you_track">#EBDDBF</color>
+</resources>

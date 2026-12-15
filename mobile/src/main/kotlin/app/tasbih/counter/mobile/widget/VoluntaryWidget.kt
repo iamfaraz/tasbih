@@ -73,8 +73,8 @@ private fun VoluntaryContent(app: TasbihApplication) {
     val card = GlanceModifier
         .fillMaxSize()
         .appWidgetBackground()
-        .cornerRadius(24.dp)
-        .background(GlanceTheme.colors.surface)
+        .cornerRadius(CardRadius)
+        .background(widgetSurfaces.card)
     val days = remember(config, date) { config.daysAround(date) }
     if (days == null) {
         Box(card) { NoLocation() }

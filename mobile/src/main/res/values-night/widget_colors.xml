@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget backgrounds and lines, dark. See values/widget_colors.xml. -->
+<resources>
+    <color name="widget_app_card">#0F1C1B</color>
+    <color name="widget_app_card_high">#0F1C1B</color>
+    <color name="widget_app_pill">#182A28</color>
+    <color name="widget_app_line">#2B403C</color>
+    <color name="widget_app_track">#2B403C</color>
+    <color name="widget_you_card">#0F1C1B</color>
+    <color name="widget_you_card_high">#0F1C1B</color>
+    <color name="widget_you_pill">#182A28</color>
+    <color name="widget_you_line">#2B403C</color>
+    <color name="widget_you_track">#2B403C</color>
+</resources>

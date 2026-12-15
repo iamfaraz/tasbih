@@ -59,7 +59,7 @@ class Text(Node):
     color: str = "on_surface"
     size: float = 14
     weight_font: str = "normal"  # "normal", "medium" or "bold"
-    font: str = "sans"  # "sans" or "arabic"
+    font: str = "sans"  # "sans", "arabic" or "display" (big DM Sans digits, as BigNumber draws them)
     align: str = "start"  # "start" or "center"
 
 
@@ -181,7 +181,13 @@ class XmlWriter:
             a["android:maxLines"] = "1"
             a["android:ellipsize"] = "end"
             a["android:includeFontPadding"] = "false"
-            if node.weight_font == "bold":
+            if node.font == "display":
+                a["android:fontFamily"] = "@font/dm_sans"
+                a["android:textStyle"] = "bold"
+                a["android:letterSpacing"] = _num(DISPLAY_SPACING)
+            elif node.font == "arabic":
+                a["android:fontFamily"] = "@font/amiri"
+            elif node.weight_font == "bold":
                 a["android:textStyle"] = "bold"
             elif node.weight_font == "medium":
                 a["android:fontFamily"] = "sans-serif-medium"
@@ -463,6 +469,10 @@ def _xor(a, b):
 # --------------------------------------------------------------------------------------------
 
 
+# Matches BIG_NUMBER_SPACING in WidgetCommon.kt.
+DISPLAY_SPACING = -0.04
+
+
 class Renderer:
     def __init__(self, palette, drawables: Drawables, fonts, density):
         self.palette = palette
@@ -474,9 +484,12 @@ class Renderer:
     def font(self, node: Text):
         key = (node.font, node.size, node.weight_font)
         if key not in self._font_cache:
-            f = ImageFont.truetype(str(self.fonts[node.font]), int(round(node.size * self.d)),
+            path = self.fonts["sans" if node.font == "display" else node.font]
+            f = ImageFont.truetype(str(path), int(round(node.size * self.d)),
                                    layout_engine=ImageFont.Layout.RAQM)
-            if node.font == "sans":
+            if node.font == "display":
+                f.set_variation_by_axes([40, 700])
+            elif node.font == "sans":
                 try:
                     f.set_variation_by_axes([min(max(node.size, 9), 40), {"normal": 400, "medium": 500, "bold": 700}[node.weight_font]])
                 except OSError:
@@ -487,8 +500,17 @@ class Renderer:
     def px(self, dp):
         return dp * self.d
 
+    def tracked(self, node: Text, text):
+        """Character advances for display text, which carries negative letter spacing."""
+        f = self.font(node)
+        extra = DISPLAY_SPACING * node.size * self.d
+        return [f.getlength(c) + extra for c in text]
+
     def text_size(self, node: Text):
         f = self.font(node)
+        if node.font == "display":
+            ascent, descent = f.getmetrics()
+            return sum(self.tracked(node, node.text)), ascent + descent
         direction = "rtl" if node.font == "arabic" else None
         l, t, r, b = f.getbbox(node.text, direction=direction)
         ascent, descent = f.getmetrics()
@@ -640,6 +662,14 @@ class Renderer:
         text = node.text
         direction = "rtl" if node.font == "arabic" else None
         tw, th = self.text_size(node)
+        if node.font == "display":
+            tx = x + (w - tw) / 2 if node.align == "center" else x
+            ty = y + (h - th) / 2
+            draw = ImageDraw.Draw(img)
+            for c, adv in zip(text, self.tracked(node, text)):
+                draw.text((tx, ty), c, font=f, fill=self.palette[node.color][:3] + (255,))
+                tx += adv
+            return
         while tw > w + 0.5 and len(text) > 1:
             text = text[:-2] + "…"
             tw = f.getbbox(text, direction=direction)[2]

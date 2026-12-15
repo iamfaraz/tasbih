@@ -87,8 +87,8 @@ private fun CounterStripContent(app: TasbihApplication) {
         modifier = GlanceModifier
             .fillMaxSize()
             .appWidgetBackground()
-            .cornerRadius(36.dp)
-            .background(GlanceTheme.colors.surfaceVariant)
+            .cornerRadius(PillRadius)
+            .background(widgetSurfaces.pill)
             .padding(horizontal = 10.dp, vertical = 8.dp),
     ) {
         Box(
@@ -116,20 +116,20 @@ private fun CounterStripContent(app: TasbihApplication) {
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
                     name,
-                    style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 15.sp, fontWeight = FontWeight.Bold),
+                    style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Medium),
                     maxLines = 1,
                 )
                 Spacer(GlanceModifier.width(8.dp))
                 Text(
                     "${snapshot.filled} / ${snapshot.roundSize}",
-                    style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 13.sp),
+                    style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 14.sp),
                     maxLines = 1,
                 )
                 // The sequence starts again after each 100, so only a single dhikr has rounds.
                 if (!settings.afterPrayerMode) {
                     Text(
                         " · " + context.getString(R.string.widget_round, snapshot.round),
-                        style = TextStyle(color = GlanceTheme.colors.outline, fontSize = 12.sp),
+                        style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 12.sp),
                         maxLines = 1,
                     )
                 }
@@ -138,7 +138,7 @@ private fun CounterStripContent(app: TasbihApplication) {
             LinearProgressIndicator(
                 progress = snapshot.progress,
                 color = GlanceTheme.colors.primary,
-                backgroundColor = GlanceTheme.colors.surface,
+                backgroundColor = widgetSurfaces.track,
                 modifier = GlanceModifier.fillMaxWidth().height(6.dp).cornerRadius(3.dp),
             )
         }
@@ -147,8 +147,8 @@ private fun CounterStripContent(app: TasbihApplication) {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = GlanceModifier
-                    .height(36.dp)
-                    .cornerRadius(18.dp)
+                    .height(40.dp)
+                    .cornerRadius(20.dp)
                     .background(GlanceTheme.colors.errorContainer)
                     .padding(horizontal = 10.dp)
                     .clickable(actionRunCallback<ResetTapAction>()),
@@ -163,8 +163,8 @@ private fun CounterStripContent(app: TasbihApplication) {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = GlanceModifier
-                    .size(36.dp)
-                    .cornerRadius(18.dp)
+                    .size(40.dp)
+                    .cornerRadius(20.dp)
                     .background(GlanceTheme.colors.secondaryContainer)
                     .clickable(actionRunCallback<ResetTapAction>())
                     .semantics { contentDescription = context.getString(SharedR.string.reset) },

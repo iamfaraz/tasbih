@@ -85,8 +85,8 @@ private fun WholeDayContent(app: TasbihApplication) {
     val card = GlanceModifier
         .fillMaxSize()
         .appWidgetBackground()
-        .cornerRadius(24.dp)
-        .background(GlanceTheme.colors.surface)
+        .cornerRadius(CardRadius)
+        .background(widgetSurfaces.card)
     val day = days?.first
     val nextDay = days?.second
     if (day == null || nextDay == null) {
@@ -133,17 +133,20 @@ private fun DayRow(
     background: ColorProvider?,
     icon: Int? = null,
     tag: String? = null,
+    tagBackground: ColorProvider? = null,
+    tagInk: ColorProvider? = null,
     note: String? = null,
     bold: Boolean = false,
     end: @Composable () -> Unit = {},
 ) {
-    val row = GlanceModifier.fillMaxWidth().cornerRadius(10.dp)
+    // Filled rows are fully round, as in the design.
+    val row = GlanceModifier.fillMaxWidth().cornerRadius(16.dp)
     Box(modifier = GlanceModifier.fillMaxWidth().padding(vertical = 1.dp)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = (if (background != null) row.background(background) else row)
                 .height(32.dp)
-                .padding(horizontal = 8.dp)
+                .padding(horizontal = 10.dp)
                 .clickable(actionStartActivity(open)),
         ) {
             if (icon != null) {
@@ -165,10 +168,10 @@ private fun DayRow(
                 Box(
                     modifier = GlanceModifier
                         .cornerRadius(8.dp)
-                        .background(GlanceTheme.colors.secondaryContainer)
+                        .background(tagBackground ?: GlanceTheme.colors.secondaryContainer)
                         .padding(horizontal = 6.dp, vertical = 1.dp),
                 ) {
-                    Text(tag, style = TextStyle(color = GlanceTheme.colors.onSecondaryContainer, fontSize = 10.sp), maxLines = 1)
+                    Text(tag, style = TextStyle(color = tagInk ?: GlanceTheme.colors.onSecondaryContainer, fontSize = 10.sp), maxLines = 1)
                 }
             }
             if (note != null) {
@@ -197,7 +200,7 @@ private fun ObligatoryRow(line: DayLine.Obligatory, date: LocalDate) {
         name = name,
         time = shortTime(context, slot.start),
         open = WidgetLinks.endTime(context, slot.prayer),
-        ink = if (next) GlanceTheme.colors.onPrimaryContainer else GlanceTheme.colors.onSurface,
+        ink = if (next) GlanceTheme.colors.primary else GlanceTheme.colors.onSurface,
         background = if (next) GlanceTheme.colors.primaryContainer else null,
         tag = if (isJummah) context.getString(R.string.widget_friday) else null,
         note = line.nextStartsIn?.let { context.getString(R.string.widget_in, formatTimeLeft(it)) },
@@ -232,8 +235,9 @@ private fun ForbiddenRow(line: DayLine.Forbidden) {
             shortTime(context, line.slot.end),
         ),
         open = WidgetLinks.tab(context, Tab.PRAYER),
-        ink = if (line.now) GlanceTheme.colors.onError else GlanceTheme.colors.error,
-        background = if (line.now) GlanceTheme.colors.error else null,
+        // The design fills every forbidden time, and the one running now is bold.
+        ink = GlanceTheme.colors.onErrorContainer,
+        background = GlanceTheme.colors.errorContainer,
         icon = R.drawable.widget_warning,
         bold = line.now,
     ) { Spacer(GlanceModifier.width(36.dp)) }
@@ -253,6 +257,8 @@ private fun VoluntaryRow(line: DayLine.Voluntary) {
         ink = GlanceTheme.colors.onSurfaceVariant,
         background = if (line.now) GlanceTheme.colors.surfaceVariant else null,
         tag = context.getString(R.string.widget_voluntary),
+        tagBackground = GlanceTheme.colors.tertiaryContainer,
+        tagInk = GlanceTheme.colors.onTertiaryContainer,
     ) { Spacer(GlanceModifier.width(36.dp)) }
 }
 
@@ -296,36 +302,36 @@ private fun ForbiddenTimeContent(app: TasbihApplication) {
         modifier = GlanceModifier
             .fillMaxSize()
             .appWidgetBackground()
-            .cornerRadius(36.dp)
+            .cornerRadius(PillRadius)
             .background(GlanceTheme.colors.errorContainer)
             .padding(horizontal = 10.dp, vertical = 8.dp)
             .clickable(actionStartActivity(WidgetLinks.tab(context, Tab.PRAYER))),
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = GlanceModifier.size(40.dp).cornerRadius(20.dp).background(GlanceTheme.colors.error),
+            modifier = GlanceModifier.size(48.dp).cornerRadius(24.dp).background(GlanceTheme.colors.error),
         ) {
             Image(
                 provider = ImageProvider(R.drawable.widget_warning),
                 contentDescription = null,
                 colorFilter = ColorFilter.tint(GlanceTheme.colors.onError),
-                modifier = GlanceModifier.size(20.dp),
+                modifier = GlanceModifier.size(24.dp),
             )
         }
-        Spacer(GlanceModifier.width(10.dp))
+        Spacer(GlanceModifier.width(12.dp))
         Column(modifier = GlanceModifier.defaultWeight()) {
             Text(
                 context.getString(SharedR.string.prayer_forbidden),
-                style = TextStyle(color = GlanceTheme.colors.onErrorContainer, fontSize = 15.sp, fontWeight = FontWeight.Bold),
+                style = TextStyle(color = GlanceTheme.colors.onErrorContainer, fontSize = 17.sp, fontWeight = FontWeight.Medium),
                 maxLines = 1,
             )
-            Text(kind, style = TextStyle(color = GlanceTheme.colors.onErrorContainer, fontSize = 12.sp), maxLines = 1)
+            Text(kind, style = TextStyle(color = GlanceTheme.colors.onErrorContainer, fontSize = 13.sp), maxLines = 1)
         }
         Box(contentAlignment = Alignment.Center, modifier = GlanceModifier.size(44.dp)) {
             Image(
                 provider = ImageProvider(R.drawable.widget_ring_track),
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(GlanceTheme.colors.surface),
+                colorFilter = ColorFilter.tint(widgetSurfaces.card),
                 modifier = GlanceModifier.size(44.dp),
             )
             Image(
@@ -336,7 +342,7 @@ private fun ForbiddenTimeContent(app: TasbihApplication) {
             )
             Text(
                 context.getString(R.string.widget_minutes_short, slot.minutesLeft(now).toInt()),
-                style = TextStyle(color = GlanceTheme.colors.onErrorContainer, fontSize = 11.sp, fontWeight = FontWeight.Bold),
+                style = TextStyle(color = GlanceTheme.colors.onErrorContainer, fontSize = 12.sp, fontWeight = FontWeight.Medium),
                 maxLines = 1,
             )
         }

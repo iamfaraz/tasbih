@@ -9,7 +9,7 @@
     android:paddingTop="6dp"
     android:paddingEnd="10dp"
     android:paddingBottom="6dp"
-    android:background="@drawable/widget_preview_bg_surface_variant_36"
+    android:background="@drawable/widget_preview_bg_pill_36"
     android:orientation="horizontal"
     android:gravity="center_vertical">
     <FrameLayout
@@ -31,10 +31,13 @@
                 android:layout_height="wrap_content"
                 android:text="W"
                 android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
+                android:textSize="12sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:includeFontPadding="false"/>
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="4dp"/>
             <FrameLayout
                 android:layout_width="28dp"
                 android:layout_height="28dp">
@@ -43,23 +46,25 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_surface"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:src="@drawable/widget_preview_arc_100"
                     android:scaleType="fitXY"
                     android:tint="@color/widget_preview_primary"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="9"
+                    android:textColor="@color/widget_preview_on_surface"
+                    android:textSize="12sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-medium"/>
             </FrameLayout>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="9"
-                android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:includeFontPadding="false"/>
         </LinearLayout>
     </FrameLayout>
     <FrameLayout
@@ -81,10 +86,13 @@
                 android:layout_height="wrap_content"
                 android:text="T"
                 android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
+                android:textSize="12sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:includeFontPadding="false"/>
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="4dp"/>
             <FrameLayout
                 android:layout_width="28dp"
                 android:layout_height="28dp">
@@ -93,23 +101,25 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_surface"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:src="@drawable/widget_preview_arc_100"
                     android:scaleType="fitXY"
                     android:tint="@color/widget_preview_primary"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="10"
+                    android:textColor="@color/widget_preview_on_surface"
+                    android:textSize="12sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-medium"/>
             </FrameLayout>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="10"
-                android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:includeFontPadding="false"/>
         </LinearLayout>
     </FrameLayout>
     <FrameLayout
@@ -131,10 +141,13 @@
                 android:layout_height="wrap_content"
                 android:text="F"
                 android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
+                android:textSize="12sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:includeFontPadding="false"/>
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="4dp"/>
             <FrameLayout
                 android:layout_width="28dp"
                 android:layout_height="28dp">
@@ -143,23 +156,25 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_surface"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:src="@drawable/widget_preview_arc_80"
                     android:scaleType="fitXY"
                     android:tint="@color/widget_preview_primary"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="11"
+                    android:textColor="@color/widget_preview_on_surface"
+                    android:textSize="12sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-medium"/>
             </FrameLayout>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="11"
-                android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:includeFontPadding="false"/>
         </LinearLayout>
     </FrameLayout>
     <FrameLayout
@@ -181,10 +196,13 @@
                 android:layout_height="wrap_content"
                 android:text="S"
                 android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
+                android:textSize="12sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:includeFontPadding="false"/>
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="4dp"/>
             <FrameLayout
                 android:layout_width="28dp"
                 android:layout_height="28dp">
@@ -193,23 +211,25 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_surface"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:src="@drawable/widget_preview_arc_100"
                     android:scaleType="fitXY"
                     android:tint="@color/widget_preview_primary"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="12"
+                    android:textColor="@color/widget_preview_on_surface"
+                    android:textSize="12sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-medium"/>
             </FrameLayout>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="12"
-                android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:includeFontPadding="false"/>
         </LinearLayout>
     </FrameLayout>
     <FrameLayout
@@ -231,10 +251,13 @@
                 android:layout_height="wrap_content"
                 android:text="S"
                 android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
+                android:textSize="12sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:includeFontPadding="false"/>
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="4dp"/>
             <FrameLayout
                 android:layout_width="28dp"
                 android:layout_height="28dp">
@@ -243,23 +266,25 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_surface"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:src="@drawable/widget_preview_arc_60"
                     android:scaleType="fitXY"
                     android:tint="@color/widget_preview_primary"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="13"
+                    android:textColor="@color/widget_preview_on_surface"
+                    android:textSize="12sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-medium"/>
             </FrameLayout>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="13"
-                android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:includeFontPadding="false"/>
         </LinearLayout>
     </FrameLayout>
     <FrameLayout
@@ -281,10 +306,13 @@
                 android:layout_height="wrap_content"
                 android:text="M"
                 android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
+                android:textSize="12sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:includeFontPadding="false"/>
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="4dp"/>
             <FrameLayout
                 android:layout_width="28dp"
                 android:layout_height="28dp">
@@ -293,23 +321,25 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_surface"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:src="@drawable/widget_preview_arc_100"
                     android:scaleType="fitXY"
                     android:tint="@color/widget_preview_primary"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="14"
+                    android:textColor="@color/widget_preview_on_surface"
+                    android:textSize="12sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:fontFamily="sans-serif-medium"/>
             </FrameLayout>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="14"
-                android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:includeFontPadding="false"/>
         </LinearLayout>
     </FrameLayout>
     <FrameLayout
@@ -331,11 +361,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="T"
-                android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
+                android:textColor="@color/widget_preview_on_primary_container"
+                android:textSize="12sp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:includeFontPadding="false"/>
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="4dp"/>
             <FrameLayout
                 android:layout_width="28dp"
                 android:layout_height="28dp">
@@ -344,23 +377,25 @@
                     android:layout_height="28dp"
                     android:src="@drawable/widget_ring_track"
                     android:scaleType="fitXY"
-                    android:tint="@color/widget_preview_surface"/>
+                    android:tint="@color/widget_preview_track"/>
                 <ImageView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:src="@drawable/widget_preview_arc_40"
                     android:scaleType="fitXY"
                     android:tint="@color/widget_preview_primary"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="15"
+                    android:textColor="@color/widget_preview_on_primary_container"
+                    android:textSize="12sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:textStyle="bold"/>
             </FrameLayout>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="15"
-                android:textColor="@color/widget_preview_on_surface_variant"
-                android:textSize="10sp"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:includeFontPadding="false"/>
         </LinearLayout>
     </FrameLayout>
 </LinearLayout>

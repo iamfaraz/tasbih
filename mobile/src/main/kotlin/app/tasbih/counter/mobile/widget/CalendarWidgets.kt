@@ -102,8 +102,8 @@ private fun MonthContent(app: TasbihApplication) {
         modifier = GlanceModifier
             .fillMaxSize()
             .appWidgetBackground()
-            .cornerRadius(24.dp)
-            .background(GlanceTheme.colors.surface)
+            .cornerRadius(CardRadius)
+            .background(widgetSurfaces.card)
             .padding(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = GlanceModifier.fillMaxWidth()) {
@@ -129,7 +129,7 @@ private fun MonthContent(app: TasbihApplication) {
             (0L until 7L).forEach { offset ->
                 Text(
                     firstDay.plus(offset).getDisplayName(DayStyle.NARROW, locale),
-                    style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 11.sp, textAlign = TextAlign.Center),
+                    style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 12.sp, textAlign = TextAlign.Center),
                     maxLines = 1,
                     modifier = GlanceModifier.defaultWeight(),
                 )
@@ -139,7 +139,7 @@ private fun MonthContent(app: TasbihApplication) {
             Row(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
                 week.forEach { date ->
                     val marked = if (date == null || prayed.isEmpty()) 0 else app.prayerStore.prayedCount(date)
-                    DayCell(date, date == today, marked, GlanceModifier.defaultWeight())
+                    DayCell(date, date == today, date != null && date.isAfter(today), marked, GlanceModifier.defaultWeight())
                 }
             }
         }
@@ -167,57 +167,69 @@ private fun MonthArrow(icon: Int, by: Long, label: String) {
 }
 
 @Composable
-private fun DayCell(date: LocalDate?, isToday: Boolean, marked: Int, modifier: GlanceModifier) {
+private fun DayCell(date: LocalDate?, isToday: Boolean, isFuture: Boolean, marked: Int, modifier: GlanceModifier) {
     if (date == null) {
         Spacer(modifier)
         return
     }
     val context = LocalContext.current
     val dateLabel = date.format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault()))
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalAlignment = Alignment.CenterVertically,
+    // As in the design: today is one filled rounded box around its number and dots,
+    // and days still to come are greyed out.
+    val numberInk = when {
+        isToday -> GlanceTheme.colors.onPrimary
+        isFuture -> GlanceTheme.colors.outline
+        else -> GlanceTheme.colors.onSurface
+    }
+    val dotTrack = if (isToday) GlanceTheme.colors.primaryContainer else widgetSurfaces.track
+    val dotFill = if (isToday) GlanceTheme.colors.onPrimary else GlanceTheme.colors.primary
+    Box(
+        contentAlignment = Alignment.Center,
         modifier = modifier
             .fillMaxSize()
             .clickable(actionStartActivity(WidgetLinks.calendar(context, date)))
             .semantics { contentDescription = context.getString(R.string.widget_prayed_count, dateLabel, marked) },
     ) {
-        val number = if (isToday) {
-            GlanceModifier.size(24.dp).cornerRadius(12.dp).background(GlanceTheme.colors.primary)
+        val cell = if (isToday) {
+            GlanceModifier.padding(horizontal = 4.dp, vertical = 3.dp).cornerRadius(10.dp).background(GlanceTheme.colors.primary)
         } else {
-            GlanceModifier.size(24.dp)
+            GlanceModifier.padding(horizontal = 4.dp, vertical = 3.dp)
         }
-        Box(contentAlignment = Alignment.Center, modifier = number) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = cell) {
             Text(
                 date.dayOfMonth.toString(),
                 style = TextStyle(
-                    color = if (isToday) GlanceTheme.colors.onPrimary else GlanceTheme.colors.onSurface,
-                    fontSize = 12.sp,
-                    fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
+                    color = numberInk,
+                    fontSize = 14.sp,
+                    fontWeight = if (isToday) FontWeight.Bold else FontWeight.Medium,
                     textAlign = TextAlign.Center,
                 ),
                 maxLines = 1,
             )
-        }
-        Spacer(GlanceModifier.height(2.dp))
-        Box {
-            Image(
-                provider = ImageProvider(R.drawable.widget_dots_5),
-                contentDescription = null,
-                colorFilter = ColorFilter.tint(GlanceTheme.colors.surfaceVariant),
-                modifier = GlanceModifier.width(21.dp).height(3.dp),
-            )
-            if (marked > 0) {
+            Spacer(GlanceModifier.height(2.dp))
+            Box {
                 Image(
-                    provider = ImageProvider(DOTS[marked.coerceIn(1, DOTS.size) - 1]),
+                    provider = ImageProvider(R.drawable.widget_dots_5),
                     contentDescription = null,
-                    colorFilter = ColorFilter.tint(GlanceTheme.colors.primary),
-                    modifier = GlanceModifier.width(21.dp).height(3.dp),
+                    colorFilter = ColorFilter.tint(dotTrack),
+                    modifier = GlanceModifier.width(DOTS_W.dp).height(DOTS_H.dp),
                 )
+                if (marked > 0) {
+                    Image(
+                        provider = ImageProvider(DOTS[marked.coerceIn(1, DOTS.size) - 1]),
+                        contentDescription = null,
+                        colorFilter = ColorFilter.tint(dotFill),
+                        modifier = GlanceModifier.width(DOTS_W.dp).height(DOTS_H.dp),
+                    )
+                }
             }
         }
     }
 }
+
+/** The size of the row of dots under each day, as in the design. */
+private const val DOTS_W = 28
+private const val DOTS_H = 4
 
 /** One to five filled dots, for that many prayers marked. */
 private val DOTS = listOf(
@@ -270,8 +282,8 @@ private fun WeekStreakContent(app: TasbihApplication) {
         modifier = GlanceModifier
             .fillMaxSize()
             .appWidgetBackground()
-            .cornerRadius(36.dp)
-            .background(GlanceTheme.colors.surfaceVariant)
+            .cornerRadius(PillRadius)
+            .background(widgetSurfaces.pill)
             .padding(horizontal = 10.dp, vertical = 6.dp),
     ) {
         week.forEach { day -> StreakColumn(day, GlanceModifier.defaultWeight()) }
@@ -301,16 +313,16 @@ private fun StreakColumn(day: StreakDay, modifier: GlanceModifier) {
                 day.date.dayOfWeek.getDisplayName(DayStyle.NARROW, locale),
                 style = TextStyle(
                     color = if (day.isToday) GlanceTheme.colors.onPrimaryContainer else GlanceTheme.colors.onSurfaceVariant,
-                    fontSize = 10.sp,
+                    fontSize = 12.sp,
                 ),
                 maxLines = 1,
             )
-            Spacer(GlanceModifier.height(2.dp))
+            Spacer(GlanceModifier.height(4.dp))
             Box(contentAlignment = Alignment.Center, modifier = GlanceModifier.size(28.dp)) {
                 Image(
                     provider = ImageProvider(R.drawable.widget_ring_track),
                     contentDescription = null,
-                    colorFilter = ColorFilter.tint(GlanceTheme.colors.surface),
+                    colorFilter = ColorFilter.tint(widgetSurfaces.track),
                     modifier = GlanceModifier.size(28.dp),
                 )
                 if (day.prayed > 0) {
@@ -324,9 +336,9 @@ private fun StreakColumn(day: StreakDay, modifier: GlanceModifier) {
                 Text(
                     day.date.dayOfMonth.toString(),
                     style = TextStyle(
-                        color = if (day.isToday) GlanceTheme.colors.onPrimaryContainer else GlanceTheme.colors.onSurfaceVariant,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold,
+                        color = if (day.isToday) GlanceTheme.colors.onPrimaryContainer else GlanceTheme.colors.onSurface,
+                        fontSize = 12.sp,
+                        fontWeight = if (day.isToday) FontWeight.Bold else FontWeight.Medium,
                     ),
                     maxLines = 1,
                 )
@@ -364,8 +376,8 @@ private fun HijriDateContent(app: TasbihApplication) {
         modifier = GlanceModifier
             .fillMaxSize()
             .appWidgetBackground()
-            .cornerRadius(36.dp)
-            .background(GlanceTheme.colors.surfaceVariant)
+            .cornerRadius(PillRadius)
+            .background(widgetSurfaces.pill)
             .padding(horizontal = 10.dp, vertical = 8.dp)
             .clickable(actionStartActivity(WidgetLinks.calendar(context, date))),
     ) {
