@@ -56,6 +56,7 @@
     <string name="voluntary_setting_note">Shows Ishraq, Duha (Chasht) and Awwabin times on your phone and watch</string>
     <string name="prayer_forbidden">Forbidden time</string>
     <string name="prayer_forbidden_range">%1$s – %2$s</string>
+    <string name="prayer_forbidden_ends">Forbidden time ends</string>
     <string name="prayer_forbidden_now">Prayer is forbidden until %1$s</string>
     <string name="school">School of thought</string>
     <string name="school_hanafi">Hanafi</string>

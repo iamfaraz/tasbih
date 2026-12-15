@@ -53,8 +53,11 @@ import app.tasbih.counter.shared.Prayer
 import app.tasbih.counter.shared.PrayerDay
 import app.tasbih.counter.shared.PrayerPeriod
 import app.tasbih.counter.shared.PrayerStore
+import app.tasbih.counter.shared.StepCountdown
 import app.tasbih.counter.shared.currentPrayerPeriod
+import app.tasbih.counter.shared.daysAround
 import app.tasbih.counter.shared.prayerEndTimes
+import app.tasbih.counter.shared.stepCountdown
 import app.tasbih.counter.shared.today
 import app.tasbih.counter.shared.voluntaryWindows
 import kotlinx.coroutines.delay
@@ -94,6 +97,9 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
     // Only Isha's end needs the next day, so this is worked out once a day, not every second.
     val nextDay = remember(config, day?.date) { day?.let { config.today(it.date.plusDays(1)) } }
     val period = currentPrayerPeriod(config, now, LocalDate.now())
+    // Yesterday, today and tomorrow, for the countdown to the next step. Worked out once a day.
+    val days = remember(config, day?.date) { day?.let { config.daysAround(it.date) } }
+    val countdown = days?.let { stepCountdown(it, now, config.showVoluntary) }
 
     Column(Modifier.fillMaxSize()) {
         TopBar(stringResource(SharedR.string.prayer_times)) {
@@ -136,7 +142,7 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         ) {
-            if (day == null || nextDay == null || period == null) {
+            if (day == null || nextDay == null || period == null || countdown == null) {
                 SoftCard(Modifier.fillMaxWidth()) {
                     Text(
                         stringResource(
@@ -147,7 +153,7 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
                     Pill(stringResource(SharedR.string.location)) { showingLocation = true }
                 }
             } else {
-                NextPrayerCard(period, day, now)
+                NextStepCard(period, countdown, day, now)
                 PrayerList(store, prayed, day, nextDay, period, now)
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     SmallTimeCard(SharedR.drawable.ic_sun, SharedR.string.prayer_sunrise, day.sunrise, Modifier.weight(1f))
@@ -163,15 +169,19 @@ fun PrayerScreen(store: PrayerStore, location: LocationUpdater) {
     if (showingLocation) LocationDialog(store, location, onDismiss = { showingLocation = false })
 }
 
+/**
+ * The current prayer, with a countdown to the next step in the day: a forbidden time, a
+ * voluntary prayer, Tahajjud or the next prayer, as [stepCountdown] picks it.
+ */
 @Composable
-private fun NextPrayerCard(period: PrayerPeriod, day: PrayerDay, now: Date) {
+private fun NextStepCard(period: PrayerPeriod, step: StepCountdown, day: PrayerDay, now: Date) {
     val context = LocalContext.current
     val timeFormat = remember { DateFormat.getTimeFormat(context) }
     val forbidden = day.forbiddenSlotAt(now)
     val text = skyTextColor(period.current)
-    val seconds = ((period.nextStart.time - now.time) / 1_000).coerceAtLeast(0)
+    val seconds = step.millisLeft(now) / 1_000
     val countdown = String.format(Locale.ROOT, "%02d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60)
-    val nextName = stringResource(period.next.nameResAt(period.nextStart))
+    val nextName = stringResource(step.next.nameRes)
 
     Box(Modifier.fillMaxWidth().height(214.dp).clip(CardShape)) {
         SkyScene(period.current, Modifier.fillMaxSize())
@@ -197,7 +207,7 @@ private fun NextPrayerCard(period: PrayerPeriod, day: PrayerDay, now: Date) {
                 Box(
                     Modifier
                         .fillMaxHeight()
-                        .fillMaxWidth(period.progress(now))
+                        .fillMaxWidth(step.progress(now))
                         .clip(PillShape)
                         .background(text),
                 )
