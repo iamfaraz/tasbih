@@ -43,6 +43,10 @@ object WidgetRefresh {
             MonthWidget(),
             WeekStreakWidget(),
             HijriDateWidget(),
+            TimeLeftWidget(),
+            VoluntaryWidget(),
+            MoonWidget(),
+            TimelineWidget(),
         )
 
     /** Widgets that show minutes counting down, so need redrawing every minute. */
@@ -51,6 +55,9 @@ object WidgetRefresh {
         NextPrayerWidget::class.java,
         WholeDayWidget::class.java,
         ForbiddenTimeWidget::class.java,
+        TimeLeftWidget::class.java,
+        VoluntaryWidget::class.java,
+        TimelineWidget::class.java,
     )
 
     /** Watches what the widgets show, and redraws them a moment after it changes. */
@@ -191,4 +198,20 @@ class WeekStreakWidgetReceiver : TasbihWidgetReceiver() {
 
 class HijriDateWidgetReceiver : TasbihWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = HijriDateWidget()
+}
+
+class TimeLeftWidgetReceiver : TasbihWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = TimeLeftWidget()
+}
+
+class VoluntaryWidgetReceiver : TasbihWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = VoluntaryWidget()
+}
+
+class MoonWidgetReceiver : TasbihWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = MoonWidget()
+}
+
+class TimelineWidgetReceiver : TasbihWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = TimelineWidget()
 }
