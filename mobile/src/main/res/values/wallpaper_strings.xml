@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_madinah_name">Masjid an-Nabawi</string>
+    <string name="wallpaper_madinah_description">The Green Dome and minaret, lit by your prayer times, with the sun, the moon of the Hijri month and the weather</string>
+    <string name="wallpaper_meadow_name">Fairy Meadows</string>
+    <string name="wallpaper_meadow_description">Nanga Parbat above the meadows, lit by your prayer times, with the sun, the moon of the Hijri month and the weather</string>
+    <string name="wallpaper_section">Wallpaper</string>
+    <string name="wallpaper_setting">Live wallpapers</string>
+    <string name="wallpaper_setting_note">Light that follows your prayer times. Tap one to preview it and set it.</string>
+    <string name="wallpaper_weather_setting">Live weather</string>
+    <string name="wallpaper_weather_note">Shows clouds, rain and dust on the wallpaper. Checks Open-Meteo once an hour, sending your location rounded to about 11 km.</string>
+</resources>

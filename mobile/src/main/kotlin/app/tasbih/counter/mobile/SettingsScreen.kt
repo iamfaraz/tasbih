@@ -44,6 +44,10 @@ import androidx.core.content.IntentCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.tasbih.counter.mobile.ring.RingDialog
 import app.tasbih.counter.mobile.update.UpdateCard
+import app.tasbih.counter.mobile.wallpaper.LiveWeather
+import app.tasbih.counter.mobile.wallpaper.MadinahWallpaperService
+import app.tasbih.counter.mobile.wallpaper.MeadowWallpaperService
+import app.tasbih.counter.mobile.wallpaper.SceneWallpaperService
 import app.tasbih.counter.mobile.ring.RingStore
 import app.tasbih.counter.mobile.ring.ringStatusText
 import app.tasbih.counter.shared.ColorStyle
@@ -69,6 +73,8 @@ fun SettingsScreen(settings: TasbihSettings, store: PrayerStore, location: Locat
     val ring by remember { RingStore.get(context) }.status.collectAsStateWithLifecycle()
     val startTabStore = remember { StartTabStore.get(context) }
     val startTab by startTabStore.tab.collectAsStateWithLifecycle()
+    val liveWeather = remember { LiveWeather.get(context) }
+    val weatherOn by liveWeather.enabled.collectAsStateWithLifecycle()
     var showingLocation by remember { mutableStateOf(false) }
     var showingRing by remember { mutableStateOf(false) }
 
@@ -233,6 +239,33 @@ fun SettingsScreen(settings: TasbihSettings, store: PrayerStore, location: Locat
                     Text(stringResource(SharedR.string.colours_note), color = colors.muted, fontSize = 14.sp)
                 }
             }
+
+            SectionLabel(R.string.wallpaper_section)
+            SoftCard(Modifier.fillMaxWidth()) {
+                SettingRow(
+                    SharedR.drawable.ic_screen,
+                    stringResource(R.string.wallpaper_setting),
+                    stringResource(R.string.wallpaper_setting_note),
+                )
+                Spacer(Modifier.height(16.dp))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Pill(stringResource(R.string.wallpaper_madinah_name)) {
+                        SceneWallpaperService.openPreview(context, MadinahWallpaperService::class.java)
+                    }
+                    Pill(stringResource(R.string.wallpaper_meadow_name)) {
+                        SceneWallpaperService.openPreview(context, MeadowWallpaperService::class.java)
+                    }
+                }
+            }
+            SwitchCard(
+                SharedR.drawable.ic_sun,
+                stringResource(R.string.wallpaper_weather_setting),
+                stringResource(R.string.wallpaper_weather_note),
+                weatherOn,
+            ) { on -> liveWeather.setEnabled(on) }
 
             UpdateCard()
         }
