@@ -37,13 +37,18 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import app.tasbih.counter.mobile.R
 import app.tasbih.counter.mobile.Tab
+import app.tasbih.counter.shared.DayStep
 import app.tasbih.counter.shared.Prayer
 import app.tasbih.counter.shared.PrayerPeriod
+import app.tasbih.counter.shared.StepCountdown
+import app.tasbih.counter.shared.StepKind
 import app.tasbih.counter.shared.TasbihApplication
 import app.tasbih.counter.shared.currentPrayerPeriod
+import app.tasbih.counter.shared.daysAround
 import app.tasbih.counter.shared.formatCountdown
 import app.tasbih.counter.shared.formatTimeLeft
 import app.tasbih.counter.shared.localDate
+import app.tasbih.counter.shared.stepCountdown
 import app.tasbih.counter.shared.today
 import app.tasbih.counter.shared.ui.effectiveHijriAdjustment
 import app.tasbih.counter.shared.ui.hijriDayAt
@@ -64,8 +69,24 @@ private fun nextPrayer(app: TasbihApplication): Pair<PrayerPeriod, Date>? {
     return period to now
 }
 
+/** The countdown to the next step in the day, as on the Prayer tab, or null until a location is known. */
+@Composable
+private fun nextStep(app: TasbihApplication): Pair<StepCountdown, Date>? {
+    val config by app.prayerStore.config.collectAsState()
+    val nowMillis by WidgetClock.now.collectAsState()
+    val now = Date(nowMillis)
+    val days = config.daysAround(now.localDate()) ?: return null
+    val step = stepCountdown(days, now, config.showVoluntary) ?: return null
+    return step to now
+}
+
+/** The sun for daytime steps and the crescent for Maghrib, Isha and Tahajjud. */
+private fun DayStep.icon(): Int =
+    prayer?.icon() ?: if (kind == StepKind.TAHAJJUD) SharedR.drawable.ic_crescent else SharedR.drawable.ic_sun
+
 /**
- * M4, a big countdown to the next prayer above today's Hijri date in English and Arabic.
+ * M4, a big countdown to the next step in the day, as on the Prayer tab (a forbidden time,
+ * a voluntary prayer, Tahajjud or the next prayer), above today's Hijri date in English and Arabic.
  * The Hijri date moves on at Maghrib, as in the app. The countdown opens the Prayer tab and
  * the date opens the calendar on today.
  */
@@ -87,17 +108,17 @@ private fun CountdownContent(app: TasbihApplication) {
         .appWidgetBackground()
         .cornerRadius(24.dp)
         .background(GlanceTheme.colors.surface)
-    val next = nextPrayer(app)
+    val next = nextStep(app)
     if (next == null) {
         Box(card) { NoLocation() }
         return
     }
-    val (period, now) = next
+    val (step, now) = next
     val config by app.prayerStore.config.collectAsState()
     val date = now.localDate()
     val hijri = hijriDayAt(date, now, config.today(date)?.maghrib, config.effectiveHijriAdjustment)
-    val name = context.getString(period.next.nameResAt(period.nextStart))
-    val time = DateFormat.getTimeFormat(context).format(period.nextStart)
+    val name = context.getString(step.next.nameRes)
+    val time = DateFormat.getTimeFormat(context).format(step.next.at)
 
     Column(modifier = card.padding(14.dp)) {
         Column(
@@ -114,7 +135,7 @@ private fun CountdownContent(app: TasbihApplication) {
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             ) {
                 Image(
-                    provider = ImageProvider(period.next.icon()),
+                    provider = ImageProvider(step.next.icon()),
                     contentDescription = null,
                     colorFilter = ColorFilter.tint(GlanceTheme.colors.onSecondaryContainer),
                     modifier = GlanceModifier.size(12.dp),
@@ -127,7 +148,7 @@ private fun CountdownContent(app: TasbihApplication) {
                 )
             }
             Text(
-                formatCountdown(period.nextStart.time - now.time),
+                formatCountdown(step.millisLeft(now)),
                 style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 40.sp, fontWeight = FontWeight.Bold),
                 maxLines = 1,
             )
